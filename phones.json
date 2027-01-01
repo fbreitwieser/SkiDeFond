@@ -1,0 +1,298 @@
+{
+ "rsf:bugnenets-savagnieres": {
+  "number": "+41 32 494 53 43",
+  "office": "Grand Chasseral Tourisme"
+ },
+ "rsf:champery": {
+  "number": "+41 24 479 05 50",
+  "office": "Champéry tourist office"
+ },
+ "rsf:champex-lac": {
+  "number": "+41 27 775 23 83",
+  "office": "Champex-Lac tourist office"
+ },
+ "rsf:crans-montana": {
+  "number": "+41 27 485 04 04",
+  "office": "Crans-Montana Tourisme"
+ },
+ "rsf:creux-du-van-couvet": {
+  "number": "+41 32 889 68 90",
+  "office": "Tourisme neuchâtelois"
+ },
+ "rsf:evolene-les-hauderes-arolla-pralong": {
+  "number": "+41 27 283 40 00",
+  "office": "Evolène Région"
+ },
+ "rsf:froideville": {
+  "number": "+41 21 881 22 27",
+  "office": "Froideville village office"
+ },
+ "rsf:gibloux": {
+  "number": "+41 26 919 85 00",
+  "office": "La Gruyère Tourisme"
+ },
+ "rsf:im-fang-vallee-de-la-jogne": {
+  "number": "+41 26 929 86 00",
+  "office": "Jaun tourist office"
+ },
+ "rsf:lauberson": {
+  "number": "+41 24 423 03 13",
+  "office": "Sainte-Croix / Les Rasses tourist office"
+ },
+ "rsf:les-rasses-sainte-croix": {
+  "number": "+41 24 423 03 13",
+  "office": "Sainte-Croix / Les Rasses tourist office"
+ },
+ "rsf:la-brevine": {
+  "number": "+41 32 889 68 90",
+  "office": "Tourisme neuchâtelois"
+ },
+ "rsf:la-cote-aux-fees": {
+  "number": "+41 32 889 68 90",
+  "office": "Tourisme neuchâtelois"
+ },
+ "rsf:la-fouly-val-ferret": {
+  "number": "+41 27 775 23 84",
+  "office": "La Fouly tourist office"
+ },
+ "rsf:la-sagne": {
+  "number": "+41 32 889 68 90",
+  "office": "Tourisme neuchâtelois"
+ },
+ "rsf:la-vue-des-alpes-tete-de-ran": {
+  "number": "+41 32 889 68 90",
+  "office": "Tourisme neuchâtelois"
+ },
+ "rsf:le-cret-les-paccots": {
+  "number": "+41 21 948 84 56",
+  "office": "Châtel-St-Denis / Les Paccots tourist office"
+ },
+ "rsf:les-aretes-les-foulets-la-chaux-de-fonds": {
+  "number": "+41 32 889 68 95",
+  "office": "La Chaux-de-Fonds tourist office"
+ },
+ "rsf:pouillerel-la-chaux-de-fonds": {
+  "number": "+41 32 889 68 95",
+  "office": "La Chaux-de-Fonds tourist office"
+ },
+ "rsf:les-bioux": {
+  "number": "+41 21 563 33 33",
+  "office": "Vallée de Joux Tourisme"
+ },
+ "rsf:les-charbonnieres-le-lieu": {
+  "number": "+41 21 563 33 33",
+  "office": "Vallée de Joux Tourisme"
+ },
+ "rsf:les-grandes-roches-le-brassus": {
+  "number": "+41 21 563 33 33",
+  "office": "Vallée de Joux Tourisme"
+ },
+ "rsf:marchairuz": {
+  "number": "+41 21 563 33 33",
+  "office": "Vallée de Joux Tourisme"
+ },
+ "rsf:mollendruz": {
+  "number": "+41 21 563 33 33",
+  "office": "Vallée de Joux Tourisme"
+ },
+ "rsf:les-breuleux": {
+  "number": "+41 32 432 41 60",
+  "office": "Jura Tourisme, Saignelégier"
+ },
+ "rsf:les-genevez-franches-montagnes": {
+  "number": "+41 32 432 41 60",
+  "office": "Jura Tourisme, Saignelégier"
+ },
+ "rsf:saignelegier-franches-montagnes": {
+  "number": "+41 32 432 41 60",
+  "office": "Jura Tourisme, Saignelégier"
+ },
+ "rsf:les-cernets-les-verrieres": {
+  "number": "+41 32 889 68 90",
+  "office": "Tourisme neuchâtelois"
+ },
+ "rsf:les-ponts-de-martel-la-tourne": {
+  "number": "+41 32 889 68 90",
+  "office": "Tourisme neuchâtelois"
+ },
+ "rsf:sommartel-le-locle": {
+  "number": "+41 32 889 68 90",
+  "office": "Tourisme neuchâtelois"
+ },
+ "rsf:les-mosses-pays-denhaut": {
+  "number": "+41 24 491 14 66",
+  "office": "Les Mosses tourist office"
+ },
+ "rsf:les-plans-sur-bex": {
+  "number": "+41 24 463 30 80",
+  "office": "Bex tourist office"
+ },
+ "rsf:les-pres-dorvin-chasseral": {
+  "number": "+41 32 494 53 43",
+  "office": "Grand Chasseral Tourisme"
+ },
+ "rsf:mt-soleil-mt-crosin": {
+  "number": "+41 32 494 53 43",
+  "office": "Grand Chasseral Tourisme"
+ },
+ "rsf:tavannes": {
+  "number": "+41 32 494 53 43",
+  "office": "Grand Chasseral Tourisme"
+ },
+ "rsf:les-tenasses-les-pleiades": {
+  "number": "+41 79 703 77 49",
+  "office": "Les Pléiades, number listed by MySwitzerland"
+ },
+ "rsf:leysin": {
+  "number": "+41 24 493 33 00",
+  "office": "Leysin tourist office"
+ },
+ "rsf:ovronnaz-mayens-de-chamoson": {
+  "number": "+41 27 306 42 93",
+  "office": "Ovronnaz tourist office"
+ },
+ "rsf:st-cergue-la-givrine-la-cure": {
+  "number": "+41 22 360 13 14",
+  "office": "St-Cergue tourist office"
+ },
+ "rsf:verbier-val-de-bagnes": {
+  "number": "+41 27 775 38 88",
+  "office": "Verbier Tourisme"
+ },
+ "rsf:villars-gryon": {
+  "number": "+41 24 495 32 32",
+  "office": "Villars tourist office"
+ },
+ "ch:227": {
+  "number": "+41 33 748 81 81",
+  "office": "Tourist office"
+ },
+ "ch:395": {
+  "number": "+41 26 924 25 25",
+  "office": "Tourist office"
+ },
+ "ch:384": {
+  "number": "+41 79 339 94 29",
+  "office": "Tourist office"
+ },
+ "ch:226": {
+  "number": "+41 33 773 69 19",
+  "office": "Tourist office"
+ },
+ "ch:94": {
+  "number": "+41 33 736 35 35",
+  "office": "Tourist office"
+ },
+ "ch:96": {
+  "number": "+41 33 675 80 80",
+  "office": "Tourist office"
+ },
+ "ch:102": {
+  "number": "+41 33 673 80 80",
+  "office": "Tourist office"
+ },
+ "ch:336": {
+  "number": "+41 33 673 32 70",
+  "office": "Tourist office"
+ },
+ "ch:101": {
+  "number": "+41 33 654 14 24",
+  "office": "Tourist office"
+ },
+ "ch:98": {
+  "number": "+41 33 671 33 33",
+  "office": "Tourist office"
+ },
+ "ch:97": {
+  "number": "+41 33 843 82 10",
+  "office": "Tourist office"
+ },
+ "ch:275": {
+  "number": "+41 33 972 50 50",
+  "office": "Tourist office"
+ },
+ "ch:225": {
+  "number": "+41 33 972 50 50",
+  "office": "Tourist office"
+ },
+ "ch:228": {
+  "number": "+41 33 854 12 12",
+  "office": "Tourist office"
+ },
+ "ch:93": {
+  "number": "+41 33 856 86 86",
+  "office": "Tourist office"
+ },
+ "ch:100": {
+  "number": "+41 33 952 80 80",
+  "office": "Tourist office"
+ },
+ "ch:188": {
+  "number": "+41 24 492 33 77",
+  "office": "Tourist office"
+ },
+ "ch:272": {
+  "number": "+41 27 974 68 68",
+  "office": "Tourist office"
+ },
+ "ch:83": {
+  "number": "+41 27 472 71 71",
+  "office": "Tourist office"
+ },
+ "ch:143": {
+  "number": "+41 27 281 27 27",
+  "office": "Tourist office"
+ },
+ "ch:139": {
+  "number": "+41 27 289 55 89",
+  "office": "Tourist office"
+ },
+ "ch:140": {
+  "number": "+41 27 476 16 00",
+  "office": "Tourist office"
+ },
+ "ch:175": {
+  "number": "+41 27 958 18 88",
+  "office": "Tourist office"
+ },
+ "ch:176": {
+  "number": "+41 27 958 18 58",
+  "office": "Tourist office"
+ },
+ "ch:270": {
+  "number": "+41 27 958 18 88",
+  "office": "Tourist office"
+ },
+ "ch:178": {
+  "number": "+41 27 938 88 88",
+  "office": "Tourist office"
+ },
+ "ch:88": {
+  "number": "+41 27 934 17 16",
+  "office": "Tourist office"
+ },
+ "ch:145": {
+  "number": "+41 27 399 28 00",
+  "office": "Tourist office"
+ },
+ "ch:257": {
+  "number": "+41 27 775 23 82",
+  "office": "Tourist office"
+ },
+ "ch:367": {
+  "number": "+41 27 921 60 30",
+  "office": "Tourist office"
+ },
+ "ch:183": {
+  "number": "+41 27 928 58 58",
+  "office": "Tourist office"
+ },
+ "ch:107": {
+  "number": "+41 41 488 21 21",
+  "office": "Tourist office"
+ },
+ "ch:73": {
+  "number": "+41 41 639 77 77",
+  "office": "Tourist office"
+ }
+}

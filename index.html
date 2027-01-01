@@ -60,6 +60,8 @@ h2 { font-size:15px; margin:20px 0 8px; color:var(--dim); font-weight:600 }
 .linkrow { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:10px }
 footer { padding:0 24px 30px; color:var(--dim); font-size:13px; max-width:90ch }
 @media (max-width:1150px) { main { grid-template-columns:1fr } #map { position:static; height:340px; order:-1 } }
+.sources { padding:0 24px 12px; font-size:13px; color:var(--dim) } .sources a { margin-left:8px }
+td.upd { white-space:nowrap }
 .phone { display:none }
 /* Phone: three short lines per area, the rest when tapped */
 @media (max-width:720px) {
@@ -68,6 +70,9 @@ footer { padding:0 24px 30px; color:var(--dim); font-size:13px; max-width:90ch }
   header button { padding:5px 9px; font-size:14px } header button[aria-expanded=true] { background:var(--line) }
   .phone { display:inline-block }
   .filters,main,footer { padding-left:12px; padding-right:12px } .alert { margin-inline:12px }
+  .sources { padding:0 12px 8px; font-size:12px } .sources span { display:none } .sources a { margin:0 8px 0 0 }
+  td.upd { display:none } td .phone { display:inline }
+  .info .upd { flex:none }
   .filters, #map { display:none } .filters.show { display:flex } #map.show { display:block; height:300px }
   main { gap:8px }
   details { margin-bottom:6px }
@@ -108,6 +113,7 @@ footer { padding:0 24px 30px; color:var(--dim); font-size:13px; max-width:90ch }
   <label>Sort by <select id="sort"><option value="min">Shortest drive</option><option value="km">Most km open</option><option value="snow">Most new snow, 3 days</option><option value="cold">Coldest now</option></select></label>
   <label><input type="checkbox" id="closed"> Show closed</label>
 </div>
+<div class="sources"><span>Trail reports:</span> <a href="https://bulletin-enneigement.ne.ch/app/eng1/f?p=103:5::::5:P5_CANTON:RSF" target="_blank" rel="noopener">Romandie bulletin</a> <a href="https://www.myvalleedejoux.ch/info-neige-et-etat-des-pistes/" target="_blank" rel="noopener">Vallée de Joux</a> <a href="https://snow.myswitzerland.com/snow_reports/crosscountry/" target="_blank" rel="noopener">MySwitzerland</a></div>
 <div id="alerts"></div>
 <main><div id="list"></div><div id="map" aria-label="Map of ski areas"></div></main>
 <footer>
@@ -142,8 +148,17 @@ const openKm = c => { const s = $('style').value; return s === 'any' ? Math.max(
 function ago(iso) {
   if (!iso) return null;
   const h = (Date.now() - new Date(iso)) / 36e5;
-  const label = h < 1 ? 'reported within the hour' : h < 24 ? `reported ${Math.floor(h)} h ago` : `reported ${Math.floor(h / 24)} d ago`;
+  const label = h < 1 ? 'less than 1 h ago' : h < 24 ? `${Math.floor(h)} h ago` : `${Math.floor(h / 24)} d ago`;
   return { label, old: h > 48 };
+}
+
+const BULLETIN = 'https://bulletin-enneigement.ne.ch/app/eng1/f?p=103:5::::5:P5_CANTON:RSF';
+// "12:41" today, otherwise "31 Dec" (short) or "31 Dec, 11:53"
+function when(iso, short) {
+  const d = new Date(iso), time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  if (d.toDateString() === new Date().toDateString()) return time;
+  const day = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  return short ? day : `${day}, ${time}`;
 }
 
 let data = null, map = null, layer = null, drawnHome = null;
@@ -165,7 +180,7 @@ function weatherCells(c) {
   return [
     el('div', { class: 'wx' },
       el('div', { class: 'now', title: label }, `${icon} `, el('b', {}, `${Math.round(w.current.temperature_2m)}°`)),
-      el('small', {}, c.measured != null ? `${c.measured} cm measured` : `~${Math.round(w.current.snow_depth * 100)} cm snow`)),
+      el('small', {}, c.measured != null ? `${c.measured} cm measured` : `~${Math.round(w.current.snow_depth * 100)} cm`, el('span', { class: 'extra' }, ' snow'))),
     el('div', { class: 'days' }, ...days)];
 }
 
@@ -178,10 +193,13 @@ function card(c) {
   const driveBox = el('div', { class: 'drive' }, el('b', {}, c.min == null && c.km != null ? `${c.km} km` : drive(c.min)),
     ' ', el('small', { class: 'extra' }, c.km == null ? 'no distance' : c.min == null ? 'straight line' : `${c.km} km`));
   const name = el('div', { class: 'name' }, c.name);
-  const status = el('div', { class: 'sub' }, el('span', { class: 'state' }, phone && conds && isOpen ? conds : state),
+  // For a phone: "good / fair–good / good–fair" becomes the range "fair–good"
+  const range = /good/.test(conds) && /fair/.test(conds) ? 'fair–good' : conds;
+  const status = el('div', { class: 'sub' }, el('span', { class: 'state' }, phone && conds && isOpen ? range : state),
     el('span', { class: 'extra' }, ` · ${c.region}`));
   // An old report is worth a warning even in the short view
-  const reported = t && isOpen ? el('div', { class: 'sub' + (t.old ? ' old' : ' extra') }, t.label) : null;
+  const reported = t ? el('div', { class: 'sub upd' + (t.old && isOpen ? ' old' : ''), title: 'Last update from the centre' },
+    phone ? `↻ ${when(c.updated, true)}` : `Updated ${when(c.updated)} (${t.label})`) : null;
   const sum = el('summary', {},
     ...(phone ? [name, el('div', { class: 'info' }, driveBox, status, reported)]
       : [driveBox, el('div', {}, name, status, reported)]),
@@ -191,6 +209,7 @@ function card(c) {
     ...weatherCells(c));
 
   const more = el('div', { class: 'more' });
+  if (c.phone) more.append(el('p', {}, '📞 ', el('a', { href: 'tel:' + c.phone.number.replace(/ /g, '') }, c.phone.number), ` ${c.phone.office}`));
   if (c.announced) more.append(el('p', {}, c.announced));
   if (c.note) more.append(el('p', {}, c.note));
   if (c.weather) more.append(el('p', { class: 'sub' },
@@ -198,16 +217,18 @@ function card(c) {
   if (c.trails.length) {
     const rows = [...c.trails].sort((a, b) => b.open - a.open).map(x => el('tr', { class: x.open ? '' : 'shut' },
       el('td', {}, x.map ? ext(x.map, x.name) : x.name, x.lit ? ' 💡' : ''),
-      el('td', { class: 'cond' }, x.condition),
+      el('td', { class: 'cond' }, x.condition, x.updated ? el('span', { class: 'phone' }, ` · ↻ ${when(x.updated)}`) : null),
       el('td', { class: 'kms' }, !x.open ? '' : x.classic === x.skating ? `${km(x.classic)} km` : `classic ${km(x.classic)}, skating ${km(x.skating)}`),
       el('td', { class: 'n' }, x.open ? km(x.classic) : '–'), el('td', { class: 'n' }, x.open ? km(x.skating) : '–'),
+      el('td', { class: 'upd' }, x.updated ? when(x.updated) : ''),
       el('td', { class: 'remark' }, x.remark)));
     more.append(el('div', { class: 'scroll' }, el('table', {},
-      el('thead', {}, el('tr', {}, ...['Trail', 'Condition', 'Classic', 'Skating', 'Remark'].map((h, i) => el('th', { class: i === 2 || i === 3 ? 'n' : null }, h)))),
+      el('thead', {}, el('tr', {}, ...['Trail', 'Condition', 'Classic', 'Skating', 'Updated', 'Remark'].map((h, i) => el('th', { class: i === 2 || i === 3 ? 'n' : null }, h)))),
       el('tbody', {}, ...rows))));
   }
   const nav = c.lat ? ext(`https://www.google.com/maps/dir/?api=1&origin=${data.home.lat},${data.home.lng}&destination=${c.lat},${c.lng}`, 'Directions') : null;
-  more.append(el('div', { class: 'linkrow' }, ext(c.link, c.source), nav, ...c.webcams.map((u, i) => ext(u, `Webcam ${i + 1}`))));
+  more.append(el('div', { class: 'linkrow' }, c.key.startsWith('rsf:') ? ext(BULLETIN, 'Romandie bulletin') : null,
+    c.link === BULLETIN ? null : ext(c.link, c.link.includes('skidefond.ch/centres') ? 'Centre page' : c.source), nav, ...c.webcams.map((u, i) => ext(u, `Webcam ${i + 1}`))));
 
   const d = el('details', { class: c.status, id: 'c-' + c.key }, sum, more);
   d.open = expanded.has(c.key);

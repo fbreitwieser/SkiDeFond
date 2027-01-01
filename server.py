@@ -26,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 CONFIG = json.loads((ROOT / "places.json").read_text())
 PLACES = CONFIG["places"]
+PHONES = json.loads((ROOT / "phones.json").read_text())
 
 BULLETIN = "https://bulletin-enneigement.ne.ch/app/eng1/f?p=103:5::::5:P5_CANTON:RSF"
 JOUX = "https://www.myvalleedejoux.ch/info-neige-et-etat-des-pistes/"
@@ -303,7 +304,7 @@ def payload(force=False):
         c = {**c, "announced": soon if c["status"] == "closed" else None}
         place = PLACES.get(c["key"], {})
         centres.append({**c, "lat": place.get("lat"), "lng": place.get("lng"), "min": place.get("min"),
-                        "km": place.get("km"), "note": place.get("note", ""),
+                        "km": place.get("km"), "note": place.get("note", ""), "phone": PHONES.get(c["key"]),
                         "weather": (weather or {}).get(c["key"])})
     return {"home": CONFIG["home"], "centres": centres, "sources": [s.state() for s in SOURCES]}
 
