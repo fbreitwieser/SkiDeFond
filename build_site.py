@@ -29,7 +29,9 @@ if not data["centres"]:
     sys.exit("No trail data at all: leaving the published site as it is")
 
 out.mkdir(parents=True, exist_ok=True)
-shutil.copy(server.ROOT / "index.html", out)
+# Without the source's mode: in the Nix store it is read-only, which would block the next build
+(out / "index.html").unlink(missing_ok=True)
+shutil.copyfile(server.ROOT / "index.html", out / "index.html")
 (out / "data.json").write_text(json.dumps(data, ensure_ascii=False))
 (out / "state.json").write_text(json.dumps(
     {s.name: {"data": s.data, "fetched": s.fetched} for s in server.SOURCES if s.data}, ensure_ascii=False))
