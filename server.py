@@ -30,6 +30,16 @@ PHONES = json.loads((ROOT / "phones.json").read_text())
 WEBCAMS = json.loads((ROOT / "webcams.json").read_text())
 # Linked from the bulletin but gone (404 on 1 January 2027)
 DEAD_WEBCAMS = {"http://webcam.lauberson.ch/webcam.jpg", "http://www.chasseral-snow.ch/photo/camera.jpg"}
+MAX_WEBCAMS = 6
+# Bulletin links (part of the URL) to cameras that webcams.json also has, under this name
+SAME_WEBCAM = {
+    "montreux.roundshot.com/pleiades": "Pléiades", "coldesmosses.roundshot": "Col des Mosses",
+    "//lesmosses.roundshot": "Les Mosses", "leysin.roundshot.com/tobogganing": "Tobogganing Park",
+    "gryon.roundshot": "Gryon - Frience", "tvgd.roundshot.com/bretaye": "Villars - Bretaye",
+    "valleedejoux.roundshot": "Vallée de Joux", "stgeorge.ch/webcam": "St-George",
+    "tete-de-ran.roundshot": "Tête de Ran", "lachauxdefonds.roundshot": "La Chaux-de-Fonds",
+    "labrevine.roundshot": "La Brévine", "tailleres.roundshot": "Lac des Taillères", "alias=68873827b0823": "La Givrine",
+}
 
 BULLETIN = "https://bulletin-enneigement.ne.ch/app/eng1/f?p=103:5::::5:P5_CANTON:RSF"
 JOUX = "https://www.myvalleedejoux.ch/info-neige-et-etat-des-pistes/"
@@ -292,6 +302,21 @@ SOURCES = [
 ]
 
 
+def webcams(key, linked):
+    """The centre's own choice of webcams, then the nearest public ones."""
+    linked = [u for u in linked if u not in DEAD_WEBCAMS]
+    names = [next((n for part, n in SAME_WEBCAM.items() if part in u), None) for u in linked]
+    unnamed = names.count(None)
+    own, i = [], 0
+    for url, name in zip(linked, names):
+        if not name:
+            i += 1
+            name = f"Webcam {i}" if unnamed > 1 else "Webcam"
+        own.append({"name": name, "url": url})
+    nearby = [w for w in WEBCAMS.get(key, []) if w["name"] not in names]
+    return own + nearby[:max(0, MAX_WEBCAMS - len(own))]
+
+
 def payload(force=False):
     with ThreadPoolExecutor(4) as pool:
         romandie, joux, swiss, weather = pool.map(lambda s: s.get(force), SOURCES)
@@ -306,12 +331,9 @@ def payload(force=False):
                      if t["condition"].startswith("opens") or ANNOUNCED.search(t["remark"])), None)
         c = {**c, "announced": soon if c["status"] == "closed" else None}
         place = PLACES.get(c["key"], {})
-        # The centre's own choice of webcams if it has one, otherwise the nearest public ones
-        own = [u for u in c["webcams"] if u not in DEAD_WEBCAMS]
-        cams = [{"name": f"Webcam {i}" if len(own) > 1 else "Webcam", "url": u} for i, u in enumerate(own, 1)]
         centres.append({**c, "lat": place.get("lat"), "lng": place.get("lng"), "min": place.get("min"),
                         "km": place.get("km"), "note": place.get("note", ""), "phone": PHONES.get(c["key"]),
-                        "webcams": cams or WEBCAMS.get(c["key"], []),
+                        "webcams": webcams(c["key"], c["webcams"]),
                         "weather": (weather or {}).get(c["key"])})
     return {"home": CONFIG["home"], "centres": centres, "sources": [s.state() for s in SOURCES]}
 
