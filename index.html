@@ -217,6 +217,7 @@ function card(c) {
   if (c.note) more.append(el('p', {}, c.note));
   if (c.weather) more.append(el('p', { class: 'sub' },
     `Weather at ${Math.round(c.weather.elevation)} m: ${wmo(c.weather.current.weather_code)[2].toLowerCase()}, wind ${Math.round(c.weather.current.wind_speed_10m)} km/h, gusts up to ${Math.round(c.weather.daily.wind_gusts_10m_max[0])} km/h today`));
+  if (c.spot?.[0]) more.append(el('p', {}, '📈 ', ext(`https://www.meteoblue.com/en/weather/forecast/meteogramweb/${c.spot[0].toFixed(3)}N${c.spot[1].toFixed(3)}E`, 'Meteogram'), el('small', {}, ' 5 days, meteoblue')));
   if (c.trails.length) {
     const rows = [...c.trails].sort((a, b) => b.open - a.open).map(x => el('tr', { class: x.open ? '' : 'shut' },
       el('td', {}, x.map ? ext(x.map, x.name) : x.name, x.lit ? ' 💡' : ''),

@@ -334,6 +334,7 @@ def payload(force=False):
         centres.append({**c, "lat": place.get("lat"), "lng": place.get("lng"), "min": place.get("min"),
                         "km": place.get("km"), "note": place.get("note", ""), "phone": PHONES.get(c["key"]),
                         "webcams": webcams(c["key"], c["webcams"]),
+                        "spot": place.get("wx") or [place.get("lat"), place.get("lng")],
                         "weather": (weather or {}).get(c["key"])})
     return {"home": CONFIG["home"], "centres": centres, "sources": [s.state() for s in SOURCES]}
 
