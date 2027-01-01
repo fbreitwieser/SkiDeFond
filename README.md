@@ -6,7 +6,7 @@ Open cross-country ski areas in western Switzerland: trail status, drive time fr
 
 Python standard library only.
 
-- `.github/workflows/publish.yml` rebuilds the GitHub Pages site every 30 minutes from November to April. GitHub pauses scheduled workflows after 60 days without repository activity: re-enable it in the Actions tab each autumn.
+- The GitHub Pages site (branch `gh-pages`) is built and pushed by a timer on a server, because the Romandie bulletin refuses connections from GitHub's own runners: `python3 build_site.py OUTDIR [URL of the previous build]`. A `file://` URL works too.
 - `places.json`: coordinates, and drive times from the default home. To change it, edit `HOME` in `build_places.py` and run it.
 - `python3 test_server.py`: checks the scrapers against the live sites.
 

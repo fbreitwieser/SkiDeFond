@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write the static site: python3 build_site.py OUTDIR [URL of the live site]
+"""Write the static site: python3 build_site.py OUTDIR [URL of the previous build]
 
-With a URL, a source that fails this time keeps the data last published there,
+With a URL (file:// works), a source that fails this time keeps the data from there,
 and the page says how old it is.
 """
 import json
