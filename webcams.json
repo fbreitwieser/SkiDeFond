@@ -1,0 +1,724 @@
+{
+ "rsf:bugnenets-savagnieres": [
+  {
+   "name": "Hotel Restaurant Chasseral",
+   "km": 3.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/911387148_original_latest.jpg"
+  }
+ ],
+ "rsf:champery": [
+  {
+   "name": "Champéry village – 1050m",
+   "km": 1.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875126_original_latest.jpg"
+  },
+  {
+   "name": "Les Crosets domaine skiable – 1680m",
+   "km": 3.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875412_original_latest.jpg"
+  },
+  {
+   "name": "Sommet de Grand-Conche – 2133m",
+   "km": 3.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875244_original_latest.jpg"
+  }
+ ],
+ "rsf:champex-lac": [
+  {
+   "name": "Champex - La Breya",
+   "km": 1.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/781080315_original_latest.jpg"
+  }
+ ],
+ "rsf:crans-montana": [
+  {
+   "name": "Luzerner Höhenklinik Montana",
+   "km": 2.7,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875246_original_latest.jpg"
+  },
+  {
+   "name": "La Nationale",
+   "km": 3.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875435_original_latest.jpg"
+  }
+ ],
+ "rsf:evolene-les-hauderes-arolla-pralong": [
+  {
+   "name": "Evolène",
+   "km": 3.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875152_original_latest.jpg"
+  }
+ ],
+ "rsf:lauberson": [
+  {
+   "name": "Les Rasses",
+   "km": 5.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/407010594_original_latest.jpg"
+  }
+ ],
+ "rsf:la-brevine": [
+  {
+   "name": "La Brévine",
+   "km": 0.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875379_original_latest.jpg"
+  },
+  {
+   "name": "Lac des Taillères",
+   "km": 2.0,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875320_original_latest.jpg"
+  }
+ ],
+ "rsf:la-fouly-val-ferret": [
+  {
+   "name": "Petite Combe",
+   "km": 0.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/407011066_original_latest.jpg"
+  },
+  {
+   "name": "La Fouly - Arpalle 2",
+   "km": 1.5,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/773034345_original_latest.jpg"
+  }
+ ],
+ "rsf:la-vue-des-alpes-tete-de-ran": [
+  {
+   "name": "Tête de Ran",
+   "km": 2.5,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875443_original_latest.jpg"
+  }
+ ],
+ "rsf:le-cret-les-paccots": [
+  {
+   "name": "Joncs - Les Paccots - La Veveyse",
+   "km": 11.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/703890764_original_latest.jpg"
+  }
+ ],
+ "rsf:les-aretes-les-foulets-la-chaux-de-fonds": [
+  {
+   "name": "La Chaux-de-Fonds",
+   "km": 1.7,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875378_original_latest.jpg"
+  }
+ ],
+ "rsf:les-bioux": [
+  {
+   "name": "Lac de Joux",
+   "km": 3.5,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/938215450_original_latest.jpg"
+  }
+ ],
+ "rsf:les-charbonnieres-le-lieu": [
+  {
+   "name": "Vallée de Joux",
+   "km": 2.0,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875297_original_latest.jpg"
+  }
+ ],
+ "rsf:les-genevez-franches-montagnes": [
+  {
+   "name": "Bellelay",
+   "km": 3.0,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/702317463_original_latest.jpg"
+  }
+ ],
+ "rsf:les-grandes-roches-le-brassus": [
+  {
+   "name": "Lac de Joux",
+   "km": 3.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/938215450_original_latest.jpg"
+  }
+ ],
+ "rsf:les-mosses-pays-denhaut": [
+  {
+   "name": "Col des Mosses",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/768922905_original_latest.jpg"
+  },
+  {
+   "name": "Les Mosses",
+   "km": 0.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875128_original_latest.jpg"
+  }
+ ],
+ "rsf:les-plans-sur-bex": [
+  {
+   "name": "Gryon - Frience",
+   "km": 3.7,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875160_original_latest.jpg"
+  }
+ ],
+ "rsf:les-rasses-sainte-croix": [
+  {
+   "name": "Les Rasses",
+   "km": 0.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/407010594_original_latest.jpg"
+  }
+ ],
+ "rsf:les-tenasses-les-pleiades": [
+  {
+   "name": "Pléiades",
+   "km": 0.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875302_original_latest.jpg"
+  },
+  {
+   "name": "Joncs - Les Paccots - La Veveyse",
+   "km": 3.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/703890764_original_latest.jpg"
+  }
+ ],
+ "rsf:leysin": [
+  {
+   "name": "Tobogganing Park",
+   "km": 0.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875193_original_latest.jpg"
+  },
+  {
+   "name": "La Berneuse - Kuklos",
+   "km": 2.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875147_original_latest.jpg"
+  },
+  {
+   "name": "Snowpark",
+   "km": 2.8,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875348_original_latest.jpg"
+  }
+ ],
+ "rsf:marchairuz": [
+  {
+   "name": "St-George",
+   "km": 3.5,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/558613964_original_latest.jpg"
+  }
+ ],
+ "rsf:mollendruz": [
+  {
+   "name": "Vallée de Joux",
+   "km": 2.5,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875297_original_latest.jpg"
+  }
+ ],
+ "rsf:ovronnaz-mayens-de-chamoson": [
+  {
+   "name": "Restaurant La Promenade",
+   "km": 1.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189942_original_latest.jpg"
+  },
+  {
+   "name": "Jorasse",
+   "km": 1.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/92767406_original_latest.jpg"
+  },
+  {
+   "name": "Bougnonne - Ovronnaz Télé",
+   "km": 1.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/824901232_original_latest.jpg"
+  }
+ ],
+ "rsf:pouillerel-la-chaux-de-fonds": [
+  {
+   "name": "La Chaux-de-Fonds",
+   "km": 3.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875378_original_latest.jpg"
+  }
+ ],
+ "rsf:saignelegier-franches-montagnes": [
+  {
+   "name": "Saignelégier",
+   "km": 0.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875450_original_latest.jpg"
+  }
+ ],
+ "rsf:st-cergue-la-givrine-la-cure": [
+  {
+   "name": "La Givrine",
+   "km": 0.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/912115524_original_latest.jpg"
+  },
+  {
+   "name": "La Dôle – Vue Station des Rousses",
+   "km": 3.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/907904045_original_latest.jpg"
+  },
+  {
+   "name": "La Dôle – Vue Lac Léman & Mont-Blanc",
+   "km": 3.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/907907327_original_latest.jpg"
+  }
+ ],
+ "rsf:st-george": [
+  {
+   "name": "St-George",
+   "km": 2.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/558613964_original_latest.jpg"
+  }
+ ],
+ "rsf:verbier-val-de-bagnes": [
+  {
+   "name": "Bruson - La Pasay",
+   "km": 4.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/750864959_original_latest.jpg"
+  },
+  {
+   "name": "Le Carrefour",
+   "km": 4.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875172_original_latest.jpg"
+  }
+ ],
+ "rsf:villars-gryon": [
+  {
+   "name": "Collège Beau Soleil - Villars",
+   "km": 1.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875227_original_latest.jpg"
+  },
+  {
+   "name": "Aiglon College",
+   "km": 1.8,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875407_original_latest.jpg"
+  },
+  {
+   "name": "Gryon - Les Chaux",
+   "km": 2.8,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875285_original_latest.jpg"
+  }
+ ],
+ "ch:227": [
+  {
+   "name": "Palace Gstaad",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/823897804_original_latest.jpg"
+  },
+  {
+   "name": "Eggli",
+   "km": 2.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/943519083_original_latest.jpg"
+  },
+  {
+   "name": "Huus Hotel Gstaad",
+   "km": 2.7,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875143_original_latest.jpg"
+  }
+ ],
+ "ch:395": [
+  {
+   "name": "Eggli",
+   "km": 5.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/943519083_original_latest.jpg"
+  }
+ ],
+ "ch:384": [
+  {
+   "name": "Zweisimmen Sparenmoos",
+   "km": 0.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/558613408_original_latest.jpg"
+  }
+ ],
+ "ch:226": [
+  {
+   "name": "Jaunpass Camping",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/558613600_original_latest.jpg"
+  }
+ ],
+ "ch:94": [
+  {
+   "name": "Lenk",
+   "km": 0.8,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/407010697_original_latest.jpg"
+  },
+  {
+   "name": "Mülkerblatten",
+   "km": 3.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/751184076_original_latest.jpg"
+  }
+ ],
+ "ch:96": [
+  {
+   "name": "Kandersteg Langlaufzentrum",
+   "km": 0.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/688758247_original_latest.jpg"
+  },
+  {
+   "name": "Rodelbahn Sommer",
+   "km": 2.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/731645049_original_latest.jpg"
+  },
+  {
+   "name": "Rodelbahn Winter",
+   "km": 2.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/731645048_original_latest.jpg"
+  }
+ ],
+ "ch:102": [
+  {
+   "name": "Zum Wildstrubel",
+   "km": 0.8,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/407011195_original_latest.jpg"
+  },
+  {
+   "name": "Tschentenalp Adelboden",
+   "km": 1.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/719005940_original_latest.jpg"
+  },
+  {
+   "name": "Höchstbahn - Adelboden - Lenk Bergbahnen",
+   "km": 2.8,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/881124481_original_latest.jpg"
+  }
+ ],
+ "ch:336": [
+  {
+   "name": "Ebene - Engstligenalp",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/767290537_original_latest.jpg"
+  },
+  {
+   "name": "Höchstbahn - Adelboden - Lenk Bergbahnen",
+   "km": 2.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/881124481_original_latest.jpg"
+  }
+ ],
+ "ch:101": [
+  {
+   "name": "Niesengipfel 2’362 m.ü.M – North",
+   "km": 2.5,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/800509240_original_latest.jpg"
+  },
+  {
+   "name": "Reichenbach",
+   "km": 3.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189727_original_latest.jpg"
+  }
+ ],
+ "ch:98": [
+  {
+   "name": "Bergstation Skilift Höchst-Metsch",
+   "km": 1.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/751184115_original_latest.jpg"
+  }
+ ],
+ "ch:275": [
+  {
+   "name": "Triftbahn",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/808917143_original_latest.jpg"
+  }
+ ],
+ "ch:225": [
+  {
+   "name": "Hasliberg Rehaklinik AG",
+   "km": 0.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/807014007_original_latest.jpg"
+  },
+  {
+   "name": "Hohfluh CVJM Zentrum",
+   "km": 0.5,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/558614219_original_latest.jpg"
+  },
+  {
+   "name": "Hasliberg Mägisalp",
+   "km": 1.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/407009417_original_latest.jpg"
+  }
+ ],
+ "ch:228": [
+  {
+   "name": "Kreuz Post Hotel - Grindelwald",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/821566729_original_latest.jpg"
+  },
+  {
+   "name": "Belvedere Grindelwald",
+   "km": 0.5,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875183_original_latest.jpg"
+  },
+  {
+   "name": "Kirchbühl Grindelwald",
+   "km": 0.8,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875367_original_latest.jpg"
+  }
+ ],
+ "ch:93": [
+  {
+   "name": "Mürren Public",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/743813953_original_latest.jpg"
+  },
+  {
+   "name": "Edelweiss",
+   "km": 0.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875406_original_latest.jpg"
+  },
+  {
+   "name": "Allmendhubel",
+   "km": 0.7,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875430_original_latest.jpg"
+  }
+ ],
+ "ch:100": [
+  {
+   "name": "Axalp",
+   "km": 0.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/558614252_original_latest.jpg"
+  }
+ ],
+ "ch:188": [
+  {
+   "name": "Glacier3000",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875386_original_latest.jpg"
+  },
+  {
+   "name": "Cabane",
+   "km": 1.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875192_original_latest.jpg"
+  },
+  {
+   "name": "Black Wall",
+   "km": 1.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/777569179_original_latest.jpg"
+  }
+ ],
+ "ch:272": [
+  {
+   "name": "Hotel Landhaus",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/407010814_original_latest.jpg"
+  },
+  {
+   "name": "Reckingen - Hotel Glocke",
+   "km": 2.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/786355447_original_latest.jpg"
+  },
+  {
+   "name": "Nordisches Zentrum Goms",
+   "km": 3.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875239_original_latest.jpg"
+  }
+ ],
+ "ch:83": [
+  {
+   "name": "Thermalbad - Leukerbad",
+   "km": 0.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875240_original_latest.jpg"
+  },
+  {
+   "name": "Skilift Erli - Leukerbad",
+   "km": 0.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/838769052_original_latest.jpg"
+  },
+  {
+   "name": "Gemmi",
+   "km": 2.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875439_original_latest.jpg"
+  }
+ ],
+ "ch:143": [
+  {
+   "name": "Les Masses - Vue sur le Val d'Hérens",
+   "km": 0.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/747965673_original_latest.jpg"
+  },
+  {
+   "name": "Snowpark - Thyon",
+   "km": 1.0,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/750864960_original_latest.jpg"
+  },
+  {
+   "name": "Matze - Thyon",
+   "km": 1.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/819260566_original_latest.jpg"
+  }
+ ],
+ "ch:139": [
+  {
+   "name": "Tracouet Arrivée",
+   "km": 2.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/723789899_original_latest.jpg"
+  },
+  {
+   "name": "Lac de Tracouet",
+   "km": 2.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875189_original_latest.jpg"
+  },
+  {
+   "name": "Prarion-Balavaud",
+   "km": 3.5,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875194_original_latest.jpg"
+  }
+ ],
+ "ch:140": [
+  {
+   "name": "Restaurant Barrage de Moiry",
+   "km": 1.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189658_original_latest.jpg"
+  }
+ ],
+ "ch:175": [
+  {
+   "name": "Saas-Fee Dorf",
+   "km": 1.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875405_original_latest.jpg"
+  },
+  {
+   "name": "Dorf Nord",
+   "km": 1.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189706_original_latest.jpg"
+  },
+  {
+   "name": "Dorf West",
+   "km": 1.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189858_original_latest.jpg"
+  }
+ ],
+ "ch:176": [
+  {
+   "name": "Saas-Fee Dorf",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875405_original_latest.jpg"
+  },
+  {
+   "name": "Dorf Nord",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189706_original_latest.jpg"
+  },
+  {
+   "name": "Dorf West",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189858_original_latest.jpg"
+  }
+ ],
+ "ch:270": [
+  {
+   "name": "Heidbodme",
+   "km": 2.0,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/751184060_original_latest.jpg"
+  },
+  {
+   "name": "Dorf Nord",
+   "km": 2.7,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189706_original_latest.jpg"
+  },
+  {
+   "name": "Dorf West",
+   "km": 2.7,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189858_original_latest.jpg"
+  }
+ ],
+ "ch:178": [
+  {
+   "name": "Bietschhorn",
+   "km": 0.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/816189554_original_latest.jpg"
+  },
+  {
+   "name": "Bergstation Luftseilbahn Wiler-Lauchernalp",
+   "km": 1.0,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/751184061_original_latest.jpg"
+  },
+  {
+   "name": "Hockenhorngrat",
+   "km": 3.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/751184333_original_latest.jpg"
+  }
+ ],
+ "ch:88": [
+  {
+   "name": "Bodmen Bürchen",
+   "km": 0.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/747987167_original_latest.jpg"
+  },
+  {
+   "name": "Webcam Bietschhorn Unterbäch",
+   "km": 2.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/794455169_original_latest.jpg"
+  },
+  {
+   "name": "Skipiste Unterbäch",
+   "km": 2.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/794576664_original_latest.jpg"
+  }
+ ],
+ "ch:145": [
+  {
+   "name": "Anzère - Village",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875434_original_latest.jpg"
+  }
+ ],
+ "ch:257": [
+  {
+   "name": "La Vuardette",
+   "km": 2.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/681875346_original_latest.jpg"
+  }
+ ],
+ "ch:367": [
+  {
+   "name": "Simplon Dorf",
+   "km": 0.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/747802616_original_latest.jpg"
+  },
+  {
+   "name": "Simplon Dorf 2",
+   "km": 0.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/747802617_original_latest.jpg"
+  },
+  {
+   "name": "Simplon Dorf 3",
+   "km": 0.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/747802620_original_latest.jpg"
+  }
+ ],
+ "ch:183": [
+  {
+   "name": "Skipiste Riederfurka",
+   "km": 0.3,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/745795710_original_latest.jpg"
+  },
+  {
+   "name": "Riederalp Riederfurka",
+   "km": 0.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/745792628_original_latest.jpg"
+  },
+  {
+   "name": "Mittelstation Greich",
+   "km": 1.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/745792634_original_latest.jpg"
+  }
+ ],
+ "ch:107": [
+  {
+   "name": "Sörenberg Dorf",
+   "km": 0.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/751183948_original_latest.jpg"
+  },
+  {
+   "name": "Rossweid",
+   "km": 1.6,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/751184308_original_latest.jpg"
+  },
+  {
+   "name": "Brienzer Rothorn",
+   "km": 3.9,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/710691546_original_latest.jpg"
+  }
+ ],
+ "ch:73": [
+  {
+   "name": "West",
+   "km": 0.1,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/407009407_original_latest.jpg"
+  },
+  {
+   "name": "Engelberg Süd",
+   "km": 0.2,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/407011089_original_latest.jpg"
+  },
+  {
+   "name": "Titlis - Alpstubli am Trübsee",
+   "km": 3.4,
+   "url": "https://d3j4rtbsd61e2v.cloudfront.net/guidle/webcam_latest/906867829_original_latest.jpg"
+  }
+ ]
+}

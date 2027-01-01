@@ -50,6 +50,7 @@ small, .sub { color:var(--dim); font-size:13px }
 .days .snow { color:var(--accent); font-weight:600 }
 .more { border-top:1px solid var(--line); padding:12px 16px 14px }
 .more p { margin:0 0 10px }
+.cams span { margin-right:12px }
 .scroll { overflow-x:auto }
 table { border-collapse:collapse; width:100%; font-size:14px }
 th { text-align:left; color:var(--dim); font-weight:500; font-size:13px }
@@ -122,6 +123,7 @@ td.upd { white-space:nowrap }
   (per trail, remarks in French), <a href="https://www.myvalleedejoux.ch/info-neige-et-etat-des-pistes/">Vallée de Joux</a> and <a href="https://snow.myswitzerland.com/snow_reports/crosscountry/">MySwitzerland</a> (per resort).
   Weather: <a href="https://open-meteo.com/">Open-Meteo</a>; 💨 marks gusts of 60 km/h or more; snow depths marked ~ are model estimates, not measurements.
   Drive times: OSRM, without traffic or winter road conditions; routes may use passes that are closed in winter.
+  Webcams with a distance come from Switzerland Tourism's map; the distance is from the area's position on the map.
   Areas cover Romandie, Valais, the Bernese Oberland and part of Central Switzerland, not eastern Switzerland or France.
   If you change the starting place, your search goes to Open-Meteo and its position to OSRM. It is stored only in this browser and, for a searched place, in the page address.
   Unofficial page: always check the linked source before you go.
@@ -210,6 +212,7 @@ function card(c) {
 
   const more = el('div', { class: 'more' });
   if (c.phone) more.append(el('p', {}, '📞 ', el('a', { href: 'tel:' + c.phone.number.replace(/ /g, '') }, c.phone.number), ` ${c.phone.office}`));
+  if (c.webcams.length) more.append(el('p', { class: 'cams' }, '📷 ', ...c.webcams.flatMap(w => [el('span', {}, ext(w.url, w.name), w.km != null ? el('small', {}, ` ${w.km} km`) : null), ' '])));
   if (c.announced) more.append(el('p', {}, c.announced));
   if (c.note) more.append(el('p', {}, c.note));
   if (c.weather) more.append(el('p', { class: 'sub' },
@@ -228,7 +231,7 @@ function card(c) {
   }
   const nav = c.lat ? ext(`https://www.google.com/maps/dir/?api=1&origin=${data.home.lat},${data.home.lng}&destination=${c.lat},${c.lng}`, 'Directions') : null;
   more.append(el('div', { class: 'linkrow' }, c.key.startsWith('rsf:') ? ext(BULLETIN, 'Romandie bulletin') : null,
-    c.link === BULLETIN ? null : ext(c.link, c.link.includes('skidefond.ch/centres') ? 'Centre page' : c.source), nav, ...c.webcams.map((u, i) => ext(u, `Webcam ${i + 1}`))));
+    c.link === BULLETIN ? null : ext(c.link, c.link.includes('skidefond.ch/centres') ? 'Centre page' : c.source), nav));
 
   const d = el('details', { class: c.status, id: 'c-' + c.key }, sum, more);
   d.open = expanded.has(c.key);
