@@ -17,11 +17,11 @@
 * { box-sizing:border-box }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
 a { color:var(--accent) }
-header { padding:20px 24px 12px; display:flex; flex-wrap:wrap; gap:4px 20px; align-items:baseline }
-h1 { font-size:24px; margin:0 }
-#summary { color:var(--dim); flex:1; min-width:220px }
+header { padding:14px 24px 8px; display:flex; flex-wrap:wrap; gap:4px 20px; align-items:baseline }
+h1 { font-size:21px; margin:0 }
+#summary { color:var(--dim) }
 button { font:inherit; color:var(--accent); background:none; border:1px solid var(--line); border-radius:6px; padding:4px 12px; cursor:pointer }
-.filters { padding:0 24px 14px; display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; color:var(--dim) }
+.filters { padding:0 24px 10px; display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; color:var(--dim) }
 .filters label { display:flex; gap:7px; align-items:center }
 select { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:4px 6px }
 input { accent-color:var(--accent) }
@@ -33,51 +33,56 @@ input { accent-color:var(--accent) }
 .alert { margin:0 24px 12px; padding:9px 13px; background:var(--warnbg); color:var(--warn); border-radius:6px }
 main { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,36%); gap:18px; padding:0 24px 24px; align-items:start }
 #map { position:sticky; top:16px; height:calc(100vh - 32px); border-radius:8px; border:1px solid var(--line); background:var(--card); z-index:0 }
-details { background:var(--card); border:1px solid var(--line); border-radius:8px; margin-bottom:8px }
-summary { list-style:none; cursor:pointer; padding:12px 16px; display:grid; gap:6px 16px; align-items:center;
-  grid-template-columns:74px minmax(0,1fr) 118px 92px 186px }
+details { background:var(--card); border:1px solid var(--line); border-radius:8px; margin-bottom:5px }
+summary { list-style:none; cursor:pointer; padding:6px 14px; display:grid; gap:2px 14px; align-items:center;
+  grid-template-columns:70px minmax(0,1fr) 128px 74px 246px }
 summary::-webkit-details-marker { display:none }
 :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
-.drive b, .km b { font-size:19px; display:block; line-height:1.2 }
+.drive b, .km b { font-size:17px; display:block; line-height:1.2 }
 small, .sub { color:var(--dim); font-size:13px }
 .name { font-weight:650; font-size:16px }
 .state { font-weight:600; color:var(--closed) } .open .state { color:var(--open) }
 .old { color:var(--warn) }
 .now { white-space:nowrap } .now b { font-size:17px }
-.days { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-size:12px; color:var(--dim); line-height:1.35 }
-.days i { font-style:normal; font-size:17px; display:block }
+.days { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-size:12px; color:var(--dim); line-height:1.35; white-space:nowrap }
+.days i { font-style:normal; font-size:14px }
+.days .wetness > * + * { margin-left:5px }
 .days .gust { color:var(--warn); font-weight:600 }
 .days .snow { color:var(--accent); font-weight:600 }
-.more { border-top:1px solid var(--line); padding:12px 16px 14px }
-.more p { margin:0 0 10px }
-.cams span { margin-right:12px }
+.more { border-top:1px solid var(--line); padding:8px 14px 10px }
+.more p { margin:0 0 5px }
+.cams span { margin-right:12px } .links { display:flex; flex-wrap:wrap; gap:2px 16px }
 .scroll { overflow-x:auto }
 table { border-collapse:collapse; width:100%; font-size:14px }
 th { text-align:left; color:var(--dim); font-weight:500; font-size:13px }
-th,td { padding:5px 12px 5px 0; vertical-align:top; border-bottom:1px solid var(--line) }
-.n { text-align:right; white-space:nowrap }
+th,td { padding:3px 12px 3px 0; vertical-align:top; border-bottom:1px solid var(--line) }
+td.kms, td.cond { white-space:nowrap } tr:last-child td { border-bottom:0 }
+/* Long remarks are cut; a click shows the rest */
+.remark button { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; width:100%; text-align:left; color:inherit; border:0; border-radius:0; padding:0 }
+.shut .remark button { -webkit-line-clamp:1 } .remark button[aria-expanded=true] { display:block }
 tr.shut { color:var(--dim) }
-h2 { font-size:15px; margin:20px 0 8px; color:var(--dim); font-weight:600 }
-.linkrow { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:10px }
-footer { padding:0 24px 30px; color:var(--dim); font-size:13px; max-width:90ch }
+h2 { font-size:15px; margin:14px 0 6px; color:var(--dim); font-weight:600 }
+footer { padding:0 24px 24px; color:var(--dim); font-size:13px; max-width:90ch }
+footer details { background:none; border:0; margin:4px 0 0 } footer summary { display:list-item; list-style:revert; padding:0 }
 @media (max-width:1150px) { main { grid-template-columns:1fr } #map { position:static; height:340px; order:-1 } }
-.sources { padding:0 24px 12px; font-size:13px; color:var(--dim) } .sources a { margin-left:8px }
+.sources { font-size:13px; flex:1 } .sources a { margin-right:10px }
 td.upd { white-space:nowrap }
+.info { display:flex; gap:8px }
 .phone { display:none }
 /* Phone: three short lines per area, the rest when tapped */
 @media (max-width:720px) {
   header { padding:12px 12px 8px; gap:2px 10px } h1 { font-size:19px; width:100% }
-  #summary { font-size:12px; min-width:0 }
+  #summary { font-size:12px; flex:1 }
   header button { padding:5px 9px; font-size:14px } header button[aria-expanded=true] { background:var(--line) }
   .phone { display:inline-block }
   .filters,main,footer { padding-left:12px; padding-right:12px } .alert { margin-inline:12px }
-  .sources { padding:0 12px 8px; font-size:12px } .sources span { display:none } .sources a { margin:0 8px 0 0 }
+  .sources { display:none }
   td.upd { display:none } td .phone { display:inline }
   .info .upd { flex:none }
   .filters, #map { display:none } .filters.show { display:flex } #map.show { display:block; height:300px }
   main { gap:8px }
-  details { margin-bottom:6px }
-  summary { padding:9px 12px; gap:1px 10px; grid-template-columns:minmax(0,1fr) auto auto;
+  details { margin-bottom:5px }
+  summary { padding:7px 12px; gap:0 10px; grid-template-columns:minmax(0,1fr) auto auto;
     grid-template-areas:"name name km" "info wx wx" "days days days" }
   .name { grid-area:name } .km { grid-area:km; text-align:right } .wx { grid-area:wx; text-align:right } .days { grid-area:days }
   .info { grid-area:info; display:flex; gap:6px; min-width:0 } .info .drive { flex:none }
@@ -86,21 +91,21 @@ td.upd { white-space:nowrap }
   .wx { display:flex; gap:7px; align-items:baseline; justify-content:flex-end } .now { font-size:13px }
   .days { display:flex; flex-wrap:wrap; gap:0 14px; text-align:left; margin-top:3px }
   .days > div { display:flex; gap:0 4px; align-items:baseline; white-space:nowrap } .days i { font-size:13px; display:inline }
-  details:not([open]) :is(.extra, .days .temp, .wet i, .dry) { display:none }
+  .extra, details:not([open]) :is(.days .temp, .wet i, .dry) { display:none }
   details:not([open]) :is(.name, .info .sub) { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-  details[open] summary { align-items:start } details[open] .info { flex-wrap:wrap }
-  .more { padding:10px 12px }
+  details[open] summary { align-items:start }
+  .more { padding:7px 12px 8px }
   thead { display:none } table, tbody { display:block }
-  tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 10px; padding:6px 0; border-bottom:1px solid var(--line) }
-  td { border:0; padding:0 } td.n { display:none } td.kms { display:block; grid-column:2; grid-row:1; text-align:right }
+  tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 10px; padding:4px 0; border-bottom:1px solid var(--line) } tr:last-child { border:0 }
+  td { border:0; padding:0 } td.kms { grid-column:2; grid-row:1; text-align:right }
   td.cond { color:var(--dim) } td.remark { grid-column:1/-1; font-size:13px; color:var(--dim) } td:empty { display:none } }
-@media (min-width:721px) { td.kms { display:none } }
 </style>
 </head>
 <body>
 <header>
   <h1>Ski de fond from <span id="homename">Vevey</span></h1>
   <span id="summary" role="status">Loading trail reports…</span>
+  <nav class="sources" aria-label="Trail reports"><a href="https://bulletin-enneigement.ne.ch/app/eng1/f?p=103:5::::5:P5_CANTON:RSF" target="_blank" rel="noopener">Romandie bulletin</a> <a href="https://www.myvalleedejoux.ch/info-neige-et-etat-des-pistes/" target="_blank" rel="noopener">Vallée de Joux</a> <a href="https://snow.myswitzerland.com/snow_reports/crosscountry/" target="_blank" rel="noopener">MySwitzerland</a></nav>
   <button class="phone" id="showfilters" aria-expanded="false">Filters</button>
   <button class="phone" id="showmap" aria-expanded="false">Map</button>
   <button id="refresh">Refresh</button>
@@ -114,19 +119,19 @@ td.upd { white-space:nowrap }
   <label>Sort by <select id="sort"><option value="min">Shortest drive</option><option value="km">Most km open</option><option value="snow">Most new snow, 3 days</option><option value="cold">Coldest now</option></select></label>
   <label><input type="checkbox" id="closed"> Show closed</label>
 </div>
-<div class="sources"><span>Trail reports:</span> <a href="https://bulletin-enneigement.ne.ch/app/eng1/f?p=103:5::::5:P5_CANTON:RSF" target="_blank" rel="noopener">Romandie bulletin</a> <a href="https://www.myvalleedejoux.ch/info-neige-et-etat-des-pistes/" target="_blank" rel="noopener">Vallée de Joux</a> <a href="https://snow.myswitzerland.com/snow_reports/crosscountry/" target="_blank" rel="noopener">MySwitzerland</a></div>
 <div id="alerts"></div>
 <main><div id="list"></div><div id="map" aria-label="Map of ski areas"></div></main>
 <footer>
-  <span id="fetched"></span>
+  Unofficial page: always check the linked source before you go. <span id="fetched"></span>
+  <details><summary>About the data</summary>
   Trail status: <a href="https://bulletin-enneigement.ne.ch/app/eng1/f?p=103:5::::5:P5_CANTON:RSF">Romandie ski de fond bulletin</a>
   (per trail, remarks in French), <a href="https://www.myvalleedejoux.ch/info-neige-et-etat-des-pistes/">Vallée de Joux</a> and <a href="https://snow.myswitzerland.com/snow_reports/crosscountry/">MySwitzerland</a> (per resort).
-  Weather: <a href="https://open-meteo.com/">Open-Meteo</a>; 💨 marks gusts of 60 km/h or more; snow depths marked ~ are model estimates, not measurements.
+  Weather: <a href="https://open-meteo.com/">Open-Meteo</a>; 💨 marks gusts of 60 km/h or more; snow depths marked ~ are model estimates, not measurements. 💡 marks lit trails; the reports give no daily opening hours.
   Drive times: OSRM, without traffic or winter road conditions; routes may use passes that are closed in winter.
   Webcams with a distance come from Switzerland Tourism's map; the distance is from the area's position on the map.
   Areas cover Romandie, Valais, the Bernese Oberland and part of Central Switzerland, not eastern Switzerland or France.
   If you change the starting place, your search goes to Open-Meteo and its position to OSRM. It is stored only in this browser and, for a searched place, in the page address.
-  Unofficial page: always check the linked source before you go.
+  </details>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -173,66 +178,69 @@ function weatherCells(c) {
   const days = w.daily.time.slice(0, 3).map((t, i) => {
     const d = wmo(w.daily.weather_code[i]), snow = w.daily.snowfall_sum[i], rain = w.daily.rain_sum[i], gust = w.daily.wind_gusts_10m_max[i];
     return el('div', { title: d[2], class: snow >= .5 || rain >= .5 ? 'wet' : '' },
-      i ? new Date(t + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short' }) : 'Today',
-      el('i', {}, d[1]),
+      el('div', {}, i ? new Date(t + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short' }) : 'Today', ' ', el('i', {}, d[1])),
       el('span', { class: 'temp' }, `${Math.round(w.daily.temperature_2m_min[i])}/${Math.round(w.daily.temperature_2m_max[i])}°`),
-      el('div', { class: snow >= .5 ? 'snow' : rain >= .5 ? '' : 'dry' }, snow >= .5 ? `${Math.round(snow)} cm` : rain >= .5 ? `${Math.round(rain)} mm rain` : '–'),
-      gust >= 60 ? el('div', { class: 'gust', title: `Gusts up to ${Math.round(gust)} km/h` }, `💨 ${Math.round(gust)}`) : null);
+      el('div', { class: 'wetness' },
+        el('span', { class: snow >= .5 ? 'snow' : rain >= .5 ? '' : 'dry' }, snow >= .5 ? `${Math.round(snow)} cm` : rain >= .5 ? `💧${Math.round(rain)} mm` : '–'),
+        gust >= 60 ? el('span', { class: 'gust', title: `Gusts up to ${Math.round(gust)} km/h` }, `💨${Math.round(gust)}`) : null));
   });
   return [
     el('div', { class: 'wx' },
       el('div', { class: 'now', title: label }, `${icon} `, el('b', {}, `${Math.round(w.current.temperature_2m)}°`)),
-      el('small', {}, c.measured != null ? `${c.measured} cm measured` : `~${Math.round(w.current.snow_depth * 100)} cm`, el('span', { class: 'extra' }, ' snow'))),
+      el('small', { title: c.measured != null ? 'Measured snow depth' : 'Snow depth, model estimate' }, c.measured != null ? `${c.measured} cm` : `~${Math.round(w.current.snow_depth * 100)} cm`)),
     el('div', { class: 'days' }, ...days)];
 }
 
 function card(c) {
   const isOpen = c.status === 'open', t = ago(c.updated);
   const conds = c.condition || [...new Set(c.trails.filter(x => x.open).map(x => x.condition))].join(' / ');
-  const state = isOpen ? 'Open' + (conds ? `, ${conds}` : '') : c.status === 'closed' ? (c.announced ? 'Closed, opening announced' : 'Closed') : 'No report';
+  // "good / fair–good / good–fair" becomes the range "fair–good"
+  const range = /good/.test(conds) && /fair/.test(conds) ? 'fair–good' : conds;
+  const state = isOpen ? range || 'open' : c.status === 'closed' ? (c.announced ? 'Closed, opening announced' : 'Closed') : 'No report';
   const total = c.trails.length ? `${c.trails.filter(x => x.open).length} of ${c.trails.length} trails` : c.total ? `of ${km(c.total)} km` : '';
   const phone = matchMedia('(max-width:720px)').matches;
   const driveBox = el('div', { class: 'drive' }, el('b', {}, c.min == null && c.km != null ? `${c.km} km` : drive(c.min)),
     ' ', el('small', { class: 'extra' }, c.km == null ? 'no distance' : c.min == null ? 'straight line' : `${c.km} km`));
   const name = el('div', { class: 'name' }, c.name);
-  // For a phone: "good / fair–good / good–fair" becomes the range "fair–good"
-  const range = /good/.test(conds) && /fair/.test(conds) ? 'fair–good' : conds;
-  const status = el('div', { class: 'sub' }, el('span', { class: 'state' }, phone && conds && isOpen ? range : state),
-    el('span', { class: 'extra' }, ` · ${c.region}`));
+  const status = el('div', { class: 'sub' }, el('span', { class: 'state' }, state));
   // An old report is worth a warning even in the short view
-  const reported = t ? el('div', { class: 'sub upd' + (t.old && isOpen ? ' old' : ''), title: 'Last update from the centre' },
-    phone ? `↻ ${when(c.updated, true)}` : `Updated ${when(c.updated)} (${t.label})`) : null;
+  const reported = t ? el('div', { class: 'sub upd' + (t.old && isOpen ? ' old' : ''), title: `Last update from the centre, ${t.label}` }, `↻ ${when(c.updated, true)}`) : null;
+  const styles = c.classic === c.skating ? 'classic + skating' : `classic ${km(c.classic)}, skating ${km(c.skating)}`;
   const sum = el('summary', {},
     ...(phone ? [name, el('div', { class: 'info' }, driveBox, status, reported)]
-      : [driveBox, el('div', {}, name, status, reported)]),
+      : [driveBox, el('div', {}, name, el('div', { class: 'info' }, status, reported))]),
     isOpen ? el('div', { class: 'km' }, el('b', {}, `${km(openKm(c))} km`),
-      el('small', { class: 'extra' }, c.classic === c.skating ? 'classic + skating' : `classic ${km(c.classic)}, skating ${km(c.skating)}`),
-      total ? el('div', { class: 'sub extra' }, total) : null) : el('div', { class: 'km sub' }, total),
+      el('small', { class: 'extra' }, c.classic === c.skating ? total : styles)) : el('div', { class: 'km sub' }, total),
     ...weatherCells(c));
 
   const more = el('div', { class: 'more' });
-  if (c.phone) more.append(el('p', {}, '📞 ', el('a', { href: 'tel:' + c.phone.number.replace(/ /g, '') }, c.phone.number), ` ${c.phone.office}`));
+  more.append(el('p', { class: 'links' },
+    c.phone ? el('span', { title: c.phone.office }, '📞 ', el('a', { href: 'tel:' + c.phone.number.replace(/ /g, '') }, c.phone.number)) : null,
+    c.spot?.[0] ? el('span', { title: '5 days, meteoblue' }, '📈 ', ext(`https://www.meteoblue.com/en/weather/forecast/meteogramweb/${c.spot[0].toFixed(3)}N${c.spot[1].toFixed(3)}E`, 'Meteogram')) : null,
+    c.lat ? ext(`https://www.google.com/maps/dir/?api=1&origin=${data.home.lat},${data.home.lng}&destination=${c.lat},${c.lng}`, 'Directions') : null,
+    c.key.startsWith('rsf:') ? ext(BULLETIN, 'Romandie bulletin') : null,
+    c.link === BULLETIN ? null : ext(c.link, c.link.includes('skidefond.ch/centres') ? 'Centre page' : c.source)));
   if (c.webcams.length) more.append(el('p', { class: 'cams' }, '📷 ', ...c.webcams.flatMap(w => [el('span', {}, ext(w.url, w.name), w.km != null ? el('small', {}, ` ${w.km} km`) : null), ' '])));
   if (c.announced) more.append(el('p', {}, c.announced));
   if (c.note) more.append(el('p', {}, c.note));
-  if (c.weather) more.append(el('p', { class: 'sub' },
-    `Weather at ${Math.round(c.weather.elevation)} m: ${wmo(c.weather.current.weather_code)[2].toLowerCase()}, wind ${Math.round(c.weather.current.wind_speed_10m)} km/h, gusts up to ${Math.round(c.weather.daily.wind_gusts_10m_max[0])} km/h today`));
-  if (c.spot?.[0]) more.append(el('p', {}, '📈 ', ext(`https://www.meteoblue.com/en/weather/forecast/meteogramweb/${c.spot[0].toFixed(3)}N${c.spot[1].toFixed(3)}E`, 'Meteogram'), el('small', {}, ' 5 days, meteoblue')));
+  more.append(el('p', { class: 'sub' }, [c.region, phone && c.km != null ? `${c.km} km away` : '', isOpen ? styles : '', isOpen && (phone || c.classic !== c.skating) ? total : '',
+    c.weather ? `weather at ${Math.round(c.weather.elevation)} m, wind ${Math.round(c.weather.current.wind_speed_10m)} km/h` : '',
+    c.phone ? `phone: ${c.phone.office}` : ''].filter(Boolean).join(' · ')));
   if (c.trails.length) {
     const rows = [...c.trails].sort((a, b) => b.open - a.open).map(x => el('tr', { class: x.open ? '' : 'shut' },
       el('td', {}, x.map ? ext(x.map, x.name) : x.name, x.lit ? ' 💡' : ''),
-      el('td', { class: 'cond' }, x.condition, x.updated ? el('span', { class: 'phone' }, ` · ↻ ${when(x.updated)}`) : null),
       el('td', { class: 'kms' }, !x.open ? '' : x.classic === x.skating ? `${km(x.classic)} km` : `classic ${km(x.classic)}, skating ${km(x.skating)}`),
-      el('td', { class: 'n' }, x.open ? km(x.classic) : '–'), el('td', { class: 'n' }, x.open ? km(x.skating) : '–'),
+      el('td', { class: 'cond' }, x.condition, x.updated ? el('span', { class: 'phone' }, ` · ↻ ${when(x.updated)}`) : null),
       el('td', { class: 'upd' }, x.updated ? when(x.updated) : ''),
-      el('td', { class: 'remark' }, x.remark)));
+      el('td', { class: 'remark' }, x.remark ? el('button', { type: 'button', 'aria-expanded': 'false' }, x.remark) : '')));
     more.append(el('div', { class: 'scroll' }, el('table', {},
-      el('thead', {}, el('tr', {}, ...['Trail', 'Condition', 'Classic', 'Skating', 'Updated', 'Remark'].map((h, i) => el('th', { class: i === 2 || i === 3 ? 'n' : null }, h)))),
+      el('thead', {}, el('tr', {}, ...['Trail', 'Open', 'Condition', 'Updated', 'Remark'].map(h => el('th', {}, h)))),
       el('tbody', {}, ...rows))));
   }
-  const nav = c.lat ? ext(`https://www.google.com/maps/dir/?api=1&origin=${data.home.lat},${data.home.lng}&destination=${c.lat},${c.lng}`, 'Directions') : null;
-  more.append(el('div', { class: 'linkrow' }, c.key.startsWith('rsf:') ? ext(BULLETIN, 'Romandie bulletin') : null,
-    c.link === BULLETIN ? null : ext(c.link, c.link.includes('skidefond.ch/centres') ? 'Centre page' : c.source), nav));
+  more.addEventListener('click', e => {
+    const b = e.target.closest('.remark button');
+    if (b) b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+  });
 
   const d = el('details', { class: c.status, id: 'c-' + c.key }, sum, more);
   d.open = expanded.has(c.key);
