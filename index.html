@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ski de fond</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛷️</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root { color-scheme: light dark;
+  --bg:#f3f6f8; --card:#fff; --ink:#14232e; --dim:#586b78; --line:#d9e1e6; --accent:#0b6a8f;
+  --open:#1c7f4b; --closed:#8b979f; --warn:#9a5600; --warnbg:#fff2dc; }
+@media (prefers-color-scheme: dark) { :root {
+  --bg:#0f171d; --card:#18232b; --ink:#e6edf1; --dim:#9db0bc; --line:#2b3a45; --accent:#6cc4e6;
+  --open:#5ccb8d; --closed:#7c8a94; --warn:#f0b35a; --warnbg:#35280f; } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+a { color:var(--accent) }
+header { padding:20px 24px 12px; display:flex; flex-wrap:wrap; gap:4px 20px; align-items:baseline }
+h1 { font-size:24px; margin:0 }
+#summary { color:var(--dim); flex:1; min-width:220px }
+button { font:inherit; color:var(--accent); background:none; border:1px solid var(--line); border-radius:6px; padding:4px 12px; cursor:pointer }
+.filters { padding:0 24px 14px; display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; color:var(--dim) }
+.filters label { display:flex; gap:7px; align-items:center }
+select { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:4px 6px }
+input { accent-color:var(--accent) }
+#from { position:relative; display:flex; flex-wrap:wrap; gap:7px; align-items:center }
+#place { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:4px 8px; width:170px }
+#hits { position:absolute; top:100%; left:0; z-index:5; min-width:260px; background:var(--card); border-radius:6px; box-shadow:0 4px 16px #0004 }
+#hits button { display:block; width:100%; text-align:left; border:0; border-radius:0; padding:8px 12px }
+#hits p { margin:0; padding:8px 12px }
+.alert { margin:0 24px 12px; padding:9px 13px; background:var(--warnbg); color:var(--warn); border-radius:6px }
+main { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,36%); gap:18px; padding:0 24px 24px; align-items:start }
+#map { position:sticky; top:16px; height:calc(100vh - 32px); border-radius:8px; border:1px solid var(--line); background:var(--card); z-index:0 }
+details { background:var(--card); border:1px solid var(--line); border-radius:8px; margin-bottom:8px }
+summary { list-style:none; cursor:pointer; padding:12px 16px; display:grid; gap:6px 16px; align-items:center;
+  grid-template-columns:74px minmax(0,1fr) 118px 92px 186px }
+summary::-webkit-details-marker { display:none }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.drive b, .km b { font-size:19px; display:block; line-height:1.2 }
+small, .sub { color:var(--dim); font-size:13px }
+.name { font-weight:650; font-size:16px }
+.state { font-weight:600; color:var(--closed) } .open .state { color:var(--open) }
+.old { color:var(--warn) }
+.now { white-space:nowrap } .now b { font-size:17px }
+.days { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-size:12px; color:var(--dim); line-height:1.35 }
+.days i { font-style:normal; font-size:17px; display:block }
+.days .gust { color:var(--warn); font-weight:600 }
+.days .snow { color:var(--accent); font-weight:600 }
+.more { border-top:1px solid var(--line); padding:12px 16px 14px }
+.more p { margin:0 0 10px }
+.scroll { overflow-x:auto }
+table { border-collapse:collapse; width:100%; font-size:14px }
+th { text-align:left; color:var(--dim); font-weight:500; font-size:13px }
+th,td { padding:5px 12px 5px 0; vertical-align:top; border-bottom:1px solid var(--line) }
+.n { text-align:right; white-space:nowrap }
+tr.shut { color:var(--dim) }
+h2 { font-size:15px; margin:20px 0 8px; color:var(--dim); font-weight:600 }
+.linkrow { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:10px }
+footer { padding:0 24px 30px; color:var(--dim); font-size:13px; max-width:90ch }
+@media (max-width:1150px) { main { grid-template-columns:1fr } #map { position:static; height:340px; order:-1 } }
+@media (max-width:720px) {
+  header,.filters,main,footer { padding-left:12px; padding-right:12px } .alert { margin-inline:12px }
+  summary { grid-template-columns:64px minmax(0,1fr) auto; padding:12px }
+  .wx { grid-column:2 } .days { grid-column:3; min-width:130px } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ski de fond from <span id="homename">Vevey</span></h1>
+  <span id="summary" role="status">Loading trail reports…</span>
+  <button id="refresh">Refresh</button>
+</header>
+<div class="filters">
+  <form id="from"><label>From <input id="place" type="search" placeholder="Town or postcode" autocomplete="off" maxlength="60"></label>
+    <button>Set</button> <button type="button" id="here">Use my location</button>
+    <div id="hits" role="group" aria-label="Matching places"></div></form>
+  <label>Drive up to <input type="range" id="max" min="30" max="180" step="15" value="180"><output id="maxout"></output></label>
+  <label>Style <select id="style"><option value="any">Any</option><option value="classic">Classic</option><option value="skating">Skating</option></select></label>
+  <label>Sort by <select id="sort"><option value="min">Shortest drive</option><option value="km">Most km open</option><option value="snow">Most new snow, 3 days</option><option value="cold">Coldest now</option></select></label>
+  <label><input type="checkbox" id="closed"> Show closed</label>
+</div>
+<div id="alerts"></div>
+<main><div id="list"></div><div id="map" aria-label="Map of ski areas"></div></main>
+<footer>
+  <span id="fetched"></span>
+  Trail status: <a href="https://bulletin-enneigement.ne.ch/app/eng1/f?p=103:5::::5:P5_CANTON:RSF">Romandie ski de fond bulletin</a>
+  (per trail, remarks in French), <a href="https://www.myvalleedejoux.ch/info-neige-et-etat-des-pistes/">Vallée de Joux</a> and <a href="https://snow.myswitzerland.com/snow_reports/crosscountry/">MySwitzerland</a> (per resort).
+  Weather: <a href="https://open-meteo.com/">Open-Meteo</a>; 💨 marks gusts of 60 km/h or more; snow depths marked ~ are model estimates, not measurements.
+  Drive times: OSRM, without traffic or winter road conditions; routes may use passes that are closed in winter.
+  Areas cover Romandie, Valais, the Bernese Oberland and part of Central Switzerland, not eastern Switzerland or France.
+  If you change the starting place, your search goes to Open-Meteo and its position to OSRM. It is stored only in this browser and, for a searched place, in the page address.
+  Unofficial page: always check the linked source before you go.
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const $ = id => document.getElementById(id);
+// Everything remote goes in through textContent, never as HTML
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) k === 'class' ? e.className = v : e.setAttribute(k, v);
+  e.append(...kids.filter(k => k != null && k !== ''));
+  return e;
+}
+const ext = (href, label) => el('a', { href, target: '_blank', rel: 'noopener' }, label);
+const km = n => n.toFixed(1).replace('.0', '');
+const drive = m => m == null ? '?' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+const WMO = [[0,'☀️','Clear'],[1,'🌤️','Mostly clear'],[2,'⛅','Partly cloudy'],[3,'☁️','Overcast'],[48,'🌫️','Fog'],[57,'🌦️','Drizzle'],
+  [65,'🌧️','Rain'],[67,'🌧️','Freezing rain'],[77,'🌨️','Snow'],[82,'🌧️','Rain showers'],[86,'🌨️','Snow showers'],[99,'⛈️','Thunderstorm']];
+const wmo = c => WMO.find(w => c <= w[0]) || [0, '', 'Unknown'];
+const newSnow = c => c.weather ? c.weather.daily.snowfall_sum.slice(0, 3).reduce((a, b) => a + (b || 0), 0) : -1;
+const openKm = c => { const s = $('style').value; return s === 'any' ? Math.max(c.classic, c.skating) : c[s]; };
+
+function ago(iso) {
+  if (!iso) return null;
+  const h = (Date.now() - new Date(iso)) / 36e5;
+  const label = h < 1 ? 'reported within the hour' : h < 24 ? `reported ${Math.floor(h)} h ago` : `reported ${Math.floor(h / 24)} d ago`;
+  return { label, old: h > 48 };
+}
+
+let data = null, map = null, layer = null, drawnHome = null;
+const expanded = new Set();
+
+function weatherCells(c) {
+  const w = c.weather;
+  if (!w) return [el('div', { class: 'wx sub' }, 'No weather'), el('div', { class: 'days' })];
+  const [, icon, label] = wmo(w.current.weather_code);
+  const days = w.daily.time.slice(0, 3).map((t, i) => {
+    const d = wmo(w.daily.weather_code[i]), snow = w.daily.snowfall_sum[i], rain = w.daily.rain_sum[i], gust = w.daily.wind_gusts_10m_max[i];
+    return el('div', { title: d[2] },
+      i ? new Date(t + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short' }) : 'Today',
+      el('i', {}, d[1]),
+      `${Math.round(w.daily.temperature_2m_min[i])}/${Math.round(w.daily.temperature_2m_max[i])}°`,
+      el('div', { class: snow >= .5 ? 'snow' : '' }, snow >= .5 ? `${Math.round(snow)} cm` : rain >= .5 ? `${Math.round(rain)} mm rain` : '–'),
+      gust >= 60 ? el('div', { class: 'gust', title: `Gusts up to ${Math.round(gust)} km/h` }, `💨 ${Math.round(gust)}`) : null);
+  });
+  return [
+    el('div', { class: 'wx' },
+      el('div', { class: 'now', title: label }, `${icon} `, el('b', {}, `${Math.round(w.current.temperature_2m)}°`)),
+      el('small', {}, c.measured != null ? `${c.measured} cm measured` : `~${Math.round(w.current.snow_depth * 100)} cm snow`)),
+    el('div', { class: 'days' }, ...days)];
+}
+
+function card(c) {
+  const isOpen = c.status === 'open', t = ago(c.updated);
+  const conds = c.condition || [...new Set(c.trails.filter(x => x.open).map(x => x.condition))].join(' / ');
+  const state = isOpen ? 'Open' + (conds ? `, ${conds}` : '') : c.status === 'closed' ? (c.announced ? 'Closed, opening announced' : 'Closed') : 'No report';
+  const total = c.trails.length ? `${c.trails.filter(x => x.open).length} of ${c.trails.length} trails` : c.total ? `of ${km(c.total)} km` : '';
+  const sum = el('summary', {},
+    el('div', { class: 'drive' }, el('b', {}, c.min == null && c.km != null ? `${c.km} km` : drive(c.min)),
+      el('small', {}, c.km == null ? 'no distance' : c.min == null ? 'straight line' : `${c.km} km`)),
+    el('div', {},
+      el('div', { class: 'name' }, c.name),
+      el('div', { class: 'sub' }, el('span', { class: 'state' }, state), ` · ${c.region}`),
+      t && isOpen ? el('div', { class: 'sub' + (t.old ? ' old' : '') }, t.label) : null),
+    isOpen ? el('div', { class: 'km' }, el('b', {}, `${km(openKm(c))} km`),
+      el('small', {}, c.classic === c.skating ? 'classic + skating' : `classic ${km(c.classic)}, skating ${km(c.skating)}`),
+      total ? el('div', { class: 'sub' }, total) : null) : el('div', { class: 'km sub' }, total),
+    ...weatherCells(c));
+
+  const more = el('div', { class: 'more' });
+  if (c.announced) more.append(el('p', {}, c.announced));
+  if (c.note) more.append(el('p', {}, c.note));
+  if (c.weather) more.append(el('p', { class: 'sub' },
+    `Weather at ${Math.round(c.weather.elevation)} m: ${wmo(c.weather.current.weather_code)[2].toLowerCase()}, wind ${Math.round(c.weather.current.wind_speed_10m)} km/h, gusts up to ${Math.round(c.weather.daily.wind_gusts_10m_max[0])} km/h today`));
+  if (c.trails.length) {
+    const rows = [...c.trails].sort((a, b) => b.open - a.open).map(x => el('tr', { class: x.open ? '' : 'shut' },
+      el('td', {}, x.map ? ext(x.map, x.name) : x.name, x.lit ? ' 💡' : ''),
+      el('td', {}, x.condition),
+      el('td', { class: 'n' }, x.open ? km(x.classic) : '–'), el('td', { class: 'n' }, x.open ? km(x.skating) : '–'),
+      el('td', {}, x.remark)));
+    more.append(el('div', { class: 'scroll' }, el('table', {},
+      el('thead', {}, el('tr', {}, ...['Trail', 'Condition', 'Classic', 'Skating', 'Remark'].map((h, i) => el('th', { class: i === 2 || i === 3 ? 'n' : null }, h)))),
+      el('tbody', {}, ...rows))));
+  }
+  const nav = c.lat ? ext(`https://www.google.com/maps/dir/?api=1&origin=${data.home.lat},${data.home.lng}&destination=${c.lat},${c.lng}`, 'Directions') : null;
+  more.append(el('div', { class: 'linkrow' }, ext(c.link, c.source), nav, ...c.webcams.map((u, i) => ext(u, `Webcam ${i + 1}`))));
+
+  const d = el('details', { class: c.status, id: 'c-' + c.key }, sum, more);
+  d.open = expanded.has(c.key);
+  d.addEventListener('toggle', () => d.open ? expanded.add(c.key) : expanded.delete(c.key));
+  return d;
+}
+
+function drawMap(list) {
+  if (!window.L) { $('map').textContent = 'Map could not load.'; return; }
+  const first = !map, where = data.home.lat + ',' + data.home.lng, moved = where !== drawnHome;
+  drawnHome = where;
+  if (first) {
+    map = L.map('map');
+    L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',
+      { maxZoom: 17, attribution: '© swisstopo' }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  }
+  layer.clearLayers();
+  L.circleMarker([data.home.lat, data.home.lng], { radius: 6, color: '#fff', weight: 2, fillColor: '#c0392b', fillOpacity: 1 })
+    .bindTooltip(data.home.name).addTo(layer);
+  const pts = [[data.home.lat, data.home.lng]];
+  for (const c of [...list].sort((a, b) => (a.status === 'open') - (b.status === 'open'))) {
+    if (!c.lat) continue;
+    const isOpen = c.status === 'open';
+    pts.push([c.lat, c.lng]);
+    L.circleMarker([c.lat, c.lng], { radius: isOpen ? 6 + Math.min(9, Math.sqrt(openKm(c))) : 5, color: '#fff', weight: 1.5,
+      fillColor: isOpen ? '#1c7f4b' : '#7d8a93', fillOpacity: .9 })
+      .bindTooltip(el('span', {}, `${c.name}: ${isOpen ? km(openKm(c)) + ' km open' : 'not open'}, ${c.min == null && c.km != null ? c.km + ' km away' : drive(c.min)}`))
+      .on('click', () => { const d = document.getElementById('c-' + c.key); d.open = true; d.scrollIntoView({ block: 'center' }); d.querySelector('summary').focus({ preventScroll: true }); })
+      .addTo(layer);
+  }
+  if (moved) map.fitBounds(pts, { padding: [24, 24] });
+}
+
+function render() {
+  const max = +$('max').value;
+  $('maxout').textContent = max >= 180 ? 'any' : drive(max);
+  if (!data) return;
+  const style = $('style').value;
+  const by = { min: (a, b) => (a.min ?? 1000 + (a.km ?? 9e3)) - (b.min ?? 1000 + (b.km ?? 9e3)), km: (a, b) => openKm(b) - openKm(a),
+    snow: (a, b) => newSnow(b) - newSnow(a),
+    cold: (a, b) => (a.weather?.current.temperature_2m ?? 99) - (b.weather?.current.temperature_2m ?? 99) }[$('sort').value];
+  const near = data.centres.filter(c => c.min == null || max >= 180 || c.min <= max);
+  const open = near.filter(c => c.status === 'open' && (style === 'any' || c[style] > 0)).sort(by);
+  const soon = near.filter(c => c.announced).sort(by);
+  const rest = $('closed').checked ? near.filter(c => c.status !== 'open' && !c.announced).sort(by) : [];
+  const nClosed = near.filter(c => c.status === 'closed').length, nNone = near.filter(c => c.status === 'unknown').length;
+  $('summary').textContent = `${open.length} areas open, ${nClosed} closed, ${nNone} without a report`;
+  $('list').replaceChildren(...open.map(card),
+    ...(open.length ? [] : [el('p', {}, 'Nothing open matches these filters. Try a longer drive.')]),
+    ...(soon.length ? [el('h2', {}, 'Closed now, opening announced'), ...soon.map(card)] : []),
+    ...(rest.length ? [el('h2', {}, 'Closed or no report'), ...rest.map(card)] : []));
+  drawMap([...open, ...soon, ...rest]);
+}
+
+function alerts(list) { $('alerts').replaceChildren(...list.map(m => el('div', { class: 'alert', role: 'alert' }, m))); }
+
+// Home: ?from= in the address, then the last choice in this browser, then the published default
+let home = null, sourceAlerts = [], homeAlert = null, fromAlert = null, homeRun = 0;
+const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const recall = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const showAlerts = () => alerts([...sourceAlerts, ...[fromAlert, homeAlert].filter(Boolean)]);
+
+async function search(name) {
+  const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?' + new URLSearchParams({ name, count: 20, language: 'fr' }));
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return ((await r.json()).results || []).filter(x => ['CH', 'FR', 'LI', 'IT', 'DE', 'AT'].includes(x.country_code))
+    .sort((a, b) => (b.country_code === 'CH') - (a.country_code === 'CH')).slice(0, 6)
+    .map(x => ({ name: x.name, lat: +x.latitude.toFixed(4), lng: +x.longitude.toFixed(4), detail: [x.admin1, x.country_code].filter(Boolean).join(', ') }));
+}
+
+const direct = (a, b) => {
+  const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2;
+  return Math.round(12742 * Math.asin(Math.sqrt(h)));
+};
+
+// Drive times from any home other than the default, kept so OSRM is asked once per place
+async function applyHome() {
+  const run = ++homeRun, d = data, h = home || d.defaultHome;
+  const spots = d.centres.filter(c => c.lat != null);
+  for (const c of d.centres) { c.baked ??= { min: c.min, km: c.km }; }
+  let times = {}, failed = null;
+  if (h.lat === d.defaultHome.lat && h.lng === d.defaultHome.lng) {
+    for (const c of spots) times[c.key] = c.baked;
+  } else {
+    const id = `${h.lat},${h.lng}`, old = recall('ski-drive');
+    if (old?.id === id) times = old.times;
+    if (!spots.every(c => times[c.key])) {
+      $('summary').textContent = `Working out drive times from ${h.name}…`;
+      try {
+        const r = await fetch(`https://router.project-osrm.org/table/v1/driving/${[h, ...spots].map(p => p.lng + ',' + p.lat).join(';')}?sources=0&annotations=duration,distance`);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const t = await r.json();
+        times = {};
+        spots.forEach((c, i) => { const s = t.durations[0][i + 1], m = t.distances[0][i + 1];
+          times[c.key] = s == null ? { min: null, km: direct(h, c) } : { min: Math.round(s / 60), km: Math.round(m / 1000) }; });
+        store('ski-drive', { id, times });
+      } catch {
+        times = {};
+        for (const c of spots) times[c.key] = { min: null, km: direct(h, c) };
+        failed = `Drive times from ${h.name} could not be loaded. Showing straight-line distances instead.`;
+      }
+    }
+  }
+  if (run !== homeRun) return;  // a newer choice took over
+  for (const c of spots) Object.assign(c, times[c.key]);
+  d.home = h;
+  homeAlert = failed;
+  $('homename').textContent = h.name;
+  document.title = `Ski de fond from ${h.name}`;
+  showAlerts();
+  render();
+}
+
+function setHome(h, inAddress) {
+  home = h; fromAlert = null;
+  store('ski-home', h);
+  const url = new URL(location.href);
+  inAddress ? url.searchParams.set('from', h.name) : url.searchParams.delete('from');
+  history.replaceState(null, '', url);
+  $('hits').replaceChildren(); $('place').value = '';
+  if (data) applyHome();
+}
+
+$('from').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = $('place').value.trim();
+  if (q.length < 2) return;
+  const say = m => $('hits').replaceChildren(el('p', {}, m));
+  say('Searching…');
+  try {
+    const hits = await search(q);
+    if (!hits.length) return say('No place found. Try the town name or postcode.');
+    if (hits.length === 1) return setHome(hits[0], true);
+    $('hits').replaceChildren(...hits.map(h => {
+      const b = el('button', { type: 'button' }, `${h.name} (${h.detail})`);
+      b.addEventListener('click', () => setHome(h, true));
+      return b;
+    }));
+  } catch { say('The place search is not responding. Try again later.'); }
+});
+$('from').addEventListener('keydown', e => { if (e.key === 'Escape') $('hits').replaceChildren(); });
+document.addEventListener('click', e => { if (!$('from').contains(e.target)) $('hits').replaceChildren(); });
+$('here').addEventListener('click', () => {
+  const say = m => $('hits').replaceChildren(el('p', {}, m));
+  if (!navigator.geolocation) return say('This browser cannot share a location.');
+  say('Locating…');
+  // Rounded to about 1 km: enough for drive times
+  navigator.geolocation.getCurrentPosition(
+    p => setHome({ name: 'my location', lat: +p.coords.latitude.toFixed(2), lng: +p.coords.longitude.toFixed(2) }, false),
+    () => say('Location unavailable. Type a town instead.'), { timeout: 15000 });
+});
+
+async function initHome() {
+  const saved = recall('ski-home'), from = new URLSearchParams(location.search).get('from')?.slice(0, 60);
+  home = saved && Number.isFinite(saved.lat) && Number.isFinite(saved.lng) ? saved : null;
+  if (!from || from === home?.name) return;
+  try {
+    const hit = (await search(from))[0];
+    if (hit) home = hit; else fromAlert = `No place called “${from}” found.`;
+  } catch { /* keep the saved or default home */ }
+}
+
+async function load(force) {
+  $('refresh').disabled = true; $('refresh').textContent = 'Refreshing…';
+  try {
+    const r = await fetch('data.json' + (force ? '?force' : ''), { cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const fresh = await r.json();
+    fresh.defaultHome = fresh.home;
+    sourceAlerts = fresh.sources.filter(s => s.error).map(s => s.fetched
+      ? `${s.name} could not be refreshed. Showing data from ${new Date(s.fetched * 1000).toLocaleString('en-GB')}.`
+      : `${s.name} could not be loaded, so its information is missing. Try again later.`);
+    const times = fresh.sources.map(s => s.fetched).filter(Boolean);
+    $('fetched').textContent = times.length ? `Data fetched ${new Date(Math.min(...times) * 1000).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}.` : '';
+    data = fresh;
+    await applyHome();
+  } catch (e) {
+    alerts(['Could not load the trail data. Check your connection, then press Refresh.']);
+    if (!data) $('summary').textContent = '';
+  }
+  $('refresh').disabled = false; $('refresh').textContent = 'Refresh';
+}
+
+try { const s = JSON.parse(localStorage.ski || '{}'); for (const k of ['max', 'style', 'sort']) if (s[k]) $(k).value = s[k]; $('closed').checked = !!s.closed; } catch {}
+for (const k of ['max', 'style', 'sort', 'closed']) $(k).addEventListener('input', () => {
+  try { localStorage.ski = JSON.stringify({ max: $('max').value, style: $('style').value, sort: $('sort').value, closed: $('closed').checked }); } catch {}
+  render();
+});
+$('refresh').addEventListener('click', () => load(true));
+render(); initHome().then(() => load()); setInterval(load, 15 * 60e3);
+</script>
+</body>
+</html>

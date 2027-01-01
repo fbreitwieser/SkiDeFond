@@ -1,0 +1,594 @@
+{
+ "home": {
+  "name": "Vevey",
+  "lat": 46.4628,
+  "lng": 6.8432
+ },
+ "places": {
+  "rsf:bugnenets-savagnieres": {
+   "lat": 47.12684,
+   "lng": 7.00437,
+   "label": "Bugnenets / Savagnières",
+   "min": 87,
+   "km": 110
+  },
+  "rsf:champery": {
+   "lat": 46.16325,
+   "lng": 6.86475,
+   "label": "Champéry",
+   "min": 45,
+   "km": 46
+  },
+  "rsf:champex-lac": {
+   "lat": 46.02881,
+   "lng": 7.11272,
+   "label": "Champex-Lac",
+   "min": 67,
+   "km": 70
+  },
+  "rsf:crans-montana": {
+   "lat": 46.30465,
+   "lng": 7.46837,
+   "label": "Crans-Montana",
+   "min": 82,
+   "km": 103
+  },
+  "rsf:creux-du-van-couvet": {
+   "lat": 46.91351,
+   "lng": 6.65514,
+   "label": "Creux-du-Van / Couvet",
+   "min": 69,
+   "km": 84
+  },
+  "rsf:evolene-les-hauderes-arolla-pralong": {
+   "lat": 46.11,
+   "lng": 7.49671,
+   "label": "Evolène - Les Haudères / Arolla / Pralong",
+   "min": 81,
+   "km": 100
+  },
+  "rsf:froideville": {
+   "lat": 46.60099,
+   "lng": 6.68112,
+   "label": "Froideville",
+   "min": 29,
+   "km": 29
+  },
+  "rsf:gibloux": {
+   "lat": 46.65981,
+   "lng": 7.01975,
+   "label": "Gibloux",
+   "min": 37,
+   "km": 34
+  },
+  "rsf:im-fang-vallee-de-la-jogne": {
+   "lat": 46.60006,
+   "lng": 7.23978,
+   "label": "Im Fang / Vallée de La Jogne",
+   "min": 46,
+   "km": 52
+  },
+  "rsf:lauberson": {
+   "lat": 46.82137,
+   "lng": 6.47143,
+   "label": "L'Auberson",
+   "min": 63,
+   "km": 70
+  },
+  "rsf:la-brevine": {
+   "lat": 46.98229,
+   "lng": 6.60752,
+   "label": "La Brévine",
+   "min": 87,
+   "km": 101
+  },
+  "rsf:la-cote-aux-fees": {
+   "lat": 46.86592,
+   "lng": 6.48501,
+   "label": "La Côte-aux-Fées",
+   "min": 69,
+   "km": 76
+  },
+  "rsf:la-fouly-val-ferret": {
+   "lat": 45.93881,
+   "lng": 7.10006,
+   "label": "La Fouly / Val Ferret",
+   "min": 72,
+   "km": 83
+  },
+  "rsf:la-sagne": {
+   "lat": 47.04012,
+   "lng": 6.8024,
+   "label": "La Sagne",
+   "min": 84,
+   "km": 105
+  },
+  "rsf:la-vue-des-alpes-tete-de-ran": {
+   "lat": 47.07392,
+   "lng": 6.86825,
+   "label": "La Vue des Alpes / Tête de Ran",
+   "min": 79,
+   "km": 104
+  },
+  "rsf:le-cret-les-paccots": {
+   "lat": 46.61081,
+   "lng": 6.91032,
+   "label": "Le Crêt / Les Paccots",
+   "min": 26,
+   "km": 30
+  },
+  "rsf:les-aretes-les-foulets-la-chaux-de-fonds": {
+   "lat": 47.08796,
+   "lng": 6.82076,
+   "label": "Les Arêtes / Les Foulets / La Chaux-de-Fonds",
+   "min": 84,
+   "km": 109
+  },
+  "rsf:les-bioux": {
+   "lat": 46.61947,
+   "lng": 6.2742,
+   "label": "Les Bioux",
+   "min": 62,
+   "km": 65
+  },
+  "rsf:les-breuleux": {
+   "lat": 47.20749,
+   "lng": 7.01445,
+   "label": "Les Breuleux",
+   "min": 104,
+   "km": 126
+  },
+  "rsf:les-cernets-les-verrieres": {
+   "lat": 46.91457,
+   "lng": 6.45934,
+   "label": "Les Cernets / Les Verrières",
+   "min": 84,
+   "km": 92
+  },
+  "rsf:les-charbonnieres-le-lieu": {
+   "lat": 46.66769,
+   "lng": 6.31264,
+   "label": "Les Charbonnières / Le Lieu",
+   "min": 58,
+   "km": 61
+  },
+  "rsf:les-genevez-franches-montagnes": {
+   "lat": 47.25661,
+   "lng": 7.12865,
+   "label": "Les Genevez / Franches-Montagnes",
+   "min": 112,
+   "km": 133
+  },
+  "rsf:les-grandes-roches-le-brassus": {
+   "lat": 46.5915,
+   "lng": 6.19566,
+   "label": "Les Grandes Roches / Le Brassus",
+   "min": 70,
+   "km": 72
+  },
+  "rsf:les-mosses-pays-denhaut": {
+   "lat": 46.3995,
+   "lng": 7.10237,
+   "label": "Les Mosses / Pays d'Enhaut",
+   "min": 41,
+   "km": 45
+  },
+  "rsf:les-plans-sur-bex": {
+   "lat": 46.25571,
+   "lng": 7.09363,
+   "label": "Les Plans-sur-Bex",
+   "min": 38,
+   "km": 42
+  },
+  "rsf:les-ponts-de-martel-la-tourne": {
+   "lat": 46.997,
+   "lng": 6.7308,
+   "label": "Les Ponts-de-Martel / La Tourne",
+   "min": 79,
+   "km": 100
+  },
+  "rsf:les-pres-dorvin-chasseral": {
+   "lat": 47.1466,
+   "lng": 7.15019,
+   "label": "Les Prés-d'Orvin / Chasseral",
+   "min": 112,
+   "km": 138
+  },
+  "rsf:les-rasses-sainte-croix": {
+   "lat": 46.83078,
+   "lng": 6.54232,
+   "label": "Les Rasses / Sainte-Croix",
+   "min": 62,
+   "km": 71
+  },
+  "rsf:les-tenasses-les-pleiades": {
+   "lat": 46.48698,
+   "lng": 6.92182,
+   "label": "Les Tenasses / Les Pléiades",
+   "min": 25,
+   "km": 14
+  },
+  "rsf:leysin": {
+   "lat": 46.34182,
+   "lng": 7.01685,
+   "label": "Leysin",
+   "min": 38,
+   "km": 41
+  },
+  "rsf:marchairuz": {
+   "lat": 46.56057,
+   "lng": 6.24936,
+   "label": "Marchairuz",
+   "min": 59,
+   "km": 65
+  },
+  "rsf:mollendruz": {
+   "lat": 46.65065,
+   "lng": 6.36593,
+   "label": "Mollendruz",
+   "min": 52,
+   "km": 55
+  },
+  "rsf:mt-soleil-mt-crosin": {
+   "lat": 47.19231,
+   "lng": 7.0398,
+   "label": "Mt-Soleil / Mt-Crosin",
+   "min": 99,
+   "km": 121
+  },
+  "rsf:ovronnaz-mayens-de-chamoson": {
+   "lat": 46.20417,
+   "lng": 7.15993,
+   "label": "Ovronnaz / Mayens de Chamoson",
+   "min": 63,
+   "km": 74
+  },
+  "rsf:pouillerel-la-chaux-de-fonds": {
+   "lat": 47.10073,
+   "lng": 6.78563,
+   "label": "Pouillerel / La Chaux-de-Fonds",
+   "min": 92,
+   "km": 114
+  },
+  "rsf:saignelegier-franches-montagnes": {
+   "lat": 47.25209,
+   "lng": 7.00179,
+   "label": "Saignelégier / Franches Montagnes",
+   "min": 112,
+   "km": 134
+  },
+  "rsf:sommartel-le-locle": {
+   "lat": 47.01206,
+   "lng": 6.65771,
+   "label": "Sommartel / Le Locle",
+   "min": 88,
+   "km": 108
+  },
+  "rsf:st-cergue-la-givrine-la-cure": {
+   "lat": 46.4551,
+   "lng": 6.10819,
+   "label": "St-Cergue / La Givrine / La Cure",
+   "min": 62,
+   "km": 78
+  },
+  "rsf:st-george": {
+   "lat": 46.51004,
+   "lng": 6.25664,
+   "label": "St-George",
+   "min": 52,
+   "km": 60
+  },
+  "rsf:verbier-val-de-bagnes": {
+   "lat": 46.05752,
+   "lng": 7.23707,
+   "label": "Verbier / Val de Bagnes",
+   "min": 61,
+   "km": 74
+  },
+  "rsf:villars-gryon": {
+   "lat": 46.29341,
+   "lng": 7.06632,
+   "label": "Villars / Gryon",
+   "min": 40,
+   "km": 41
+  },
+  "rsf:macolin": {
+   "lat": 47.14038,
+   "lng": 7.20646,
+   "label": "Ort Magglingen/Macolin (BE) - Evilard",
+   "min": 101,
+   "km": 134
+  },
+  "rsf:tavannes": {
+   "lat": 47.22129,
+   "lng": 7.19894,
+   "label": "Ort Tavannes (BE) - Tavannes",
+   "min": 103,
+   "km": 140
+  },
+  "ch:227": {
+   "note": "",
+   "lat": 46.474,
+   "lng": 7.28991,
+   "label": "Ort Gstaad (BE) - Saanen",
+   "min": 69,
+   "km": 68
+  },
+  "ch:395": {
+   "note": "",
+   "lat": 46.4885,
+   "lng": 7.205,
+   "label": "Rougemont",
+   "min": 62,
+   "km": 66
+  },
+  "ch:384": {
+   "note": "",
+   "lat": 46.5509,
+   "lng": 7.339,
+   "label": "Sparenmoos Zweisimmen",
+   "min": 91,
+   "km": 82
+  },
+  "ch:226": {
+   "note": "",
+   "lat": 46.59196,
+   "lng": 7.33841,
+   "label": "Ort Jaunpass (BE) - Boltigen",
+   "min": 57,
+   "km": 61
+  },
+  "ch:94": {
+   "note": "",
+   "lat": 46.46017,
+   "lng": 7.44128,
+   "label": "Ort Lenk im Simmental (BE) - Lenk",
+   "min": 90,
+   "km": 91
+  },
+  "ch:96": {
+   "note": "",
+   "lat": 46.49331,
+   "lng": 7.67106,
+   "label": "Ort Kandersteg (BE) - Kandersteg",
+   "min": 116,
+   "km": 151
+  },
+  "ch:102": {
+   "note": "",
+   "lat": 46.4913,
+   "lng": 7.56319,
+   "label": "Ort Adelboden (BE) - Adelboden",
+   "min": 118,
+   "km": 154
+  },
+  "ch:336": {
+   "note": "Last stretch by cable car",
+   "wx": [
+    46.4483,
+    7.5658
+   ],
+   "lat": 46.45831,
+   "lng": 7.56795,
+   "label": "Ort Unter dem Birg (BE) - Adelboden",
+   "min": 124,
+   "km": 157
+  },
+  "ch:101": {
+   "note": "",
+   "lat": 46.64697,
+   "lng": 7.72152,
+   "label": "Ort Aeschiried (BE) - Aeschi bei Spiez",
+   "min": 98,
+   "km": 133
+  },
+  "ch:98": {
+   "note": "Last stretch by cable car",
+   "wx": [
+    46.5223,
+    7.6343
+   ],
+   "lat": 46.52891,
+   "lng": 7.60517,
+   "label": "Ort Elsigbach (BE) - Frutigen",
+   "min": 121,
+   "km": 151
+  },
+  "ch:97": {
+   "note": "",
+   "lat": 46.72567,
+   "lng": 7.86252,
+   "label": "Ort Habkern (BE) - Habkern",
+   "min": 116,
+   "km": 151
+  },
+  "ch:275": {
+   "note": "",
+   "lat": 46.73755,
+   "lng": 8.35221,
+   "label": "Ort Gadmen (BE) - Innertkirchen",
+   "min": 149,
+   "km": 190
+  },
+  "ch:225": {
+   "note": "",
+   "lat": 46.7495,
+   "lng": 8.1782,
+   "label": "Ort Hasliberg Hohfluh (BE) - Hasliberg",
+   "min": 133,
+   "km": 174
+  },
+  "ch:228": {
+   "note": "",
+   "lat": 46.6243,
+   "lng": 8.036,
+   "label": "Grindelwald",
+   "min": 124,
+   "km": 162
+  },
+  "ch:93": {
+   "note": "Car-free resort: last stretch by cable car",
+   "wx": [
+    46.559,
+    7.893
+   ],
+   "lat": 46.55,
+   "lng": 7.90138,
+   "label": "Ort Stechelberg (BE) - Lauterbrunnen",
+   "min": 123,
+   "km": 160
+  },
+  "ch:100": {
+   "note": "",
+   "lat": 46.72403,
+   "lng": 8.03972,
+   "label": "Ort Axalp (BE) - Brienz (BE)",
+   "min": 129,
+   "km": 171
+  },
+  "ch:188": {
+   "note": "Last stretch by cable car",
+   "wx": [
+    46.327,
+    7.205
+   ],
+   "lat": 46.35342,
+   "lng": 7.20457,
+   "label": "Strassenpass Col du Pillon (VD) - Ormont-Dessus",
+   "min": 47,
+   "km": 50
+  },
+  "ch:272": {
+   "note": "",
+   "lat": 46.48702,
+   "lng": 8.26443,
+   "label": "Ort Münster VS (VS) - Goms",
+   "min": 131,
+   "km": 162
+  },
+  "ch:83": {
+   "note": "",
+   "lat": 46.37868,
+   "lng": 7.6284,
+   "label": "Ort Leukerbad Loèche-les-Bains (VS) - Leukerbad",
+   "min": 90,
+   "km": 115
+  },
+  "ch:143": {
+   "note": "",
+   "lat": 46.1837,
+   "lng": 7.38616,
+   "label": "Ort Les Collons (VS) - Vex",
+   "min": 78,
+   "km": 95
+  },
+  "ch:139": {
+   "note": "",
+   "lat": 46.17948,
+   "lng": 7.29083,
+   "label": "Ort Haute-Nendaz (VS) - Nendaz",
+   "min": 70,
+   "km": 86
+  },
+  "ch:140": {
+   "note": "",
+   "lat": 46.18099,
+   "lng": 7.57514,
+   "label": "Ort Grimentz (VS) - Anniviers",
+   "min": 90,
+   "km": 114
+  },
+  "ch:175": {
+   "note": "",
+   "lat": 46.12518,
+   "lng": 7.93634,
+   "label": "Ort Saas-Grund (VS) - Saas-Grund",
+   "min": 108,
+   "km": 140
+  },
+  "ch:176": {
+   "note": "Car-free village: park at the entrance",
+   "lat": 46.10979,
+   "lng": 7.92853,
+   "label": "Ort Saas-Fee (VS) - Saas-Fee",
+   "min": 114,
+   "km": 144
+  },
+  "ch:270": {
+   "note": "",
+   "lat": 46.0948,
+   "lng": 7.9576,
+   "label": "Ort Saas-Almagell (VS) - Saas-Almagell",
+   "min": 114,
+   "km": 144
+  },
+  "ch:178": {
+   "note": "",
+   "lat": 46.40321,
+   "lng": 7.78164,
+   "label": "Ort Wiler (Lötschen) (VS) - Wiler (Lötschen)",
+   "min": 96,
+   "km": 123
+  },
+  "ch:88": {
+   "note": "",
+   "lat": 46.27693,
+   "lng": 7.82555,
+   "label": "Ort Bürchen (VS) - Bürchen",
+   "min": 102,
+   "km": 122
+  },
+  "ch:145": {
+   "note": "",
+   "lat": 46.29672,
+   "lng": 7.40156,
+   "label": "Ort Anzère (VS) - Ayent",
+   "min": 73,
+   "km": 92
+  },
+  "ch:257": {
+   "note": "",
+   "lat": 45.99733,
+   "lng": 7.16746,
+   "label": "Ort Vichères (Liddes) (VS) - Liddes",
+   "min": 68,
+   "km": 82
+  },
+  "ch:367": {
+   "note": "",
+   "lat": 46.19697,
+   "lng": 8.05515,
+   "label": "Ort Simplon Dorf (VS) - Simplon",
+   "min": 125,
+   "km": 159
+  },
+  "ch:183": {
+   "note": "Car-free resort: last stretch by cable car",
+   "wx": [
+    46.378,
+    8.027
+   ],
+   "lat": 46.35837,
+   "lng": 8.0402,
+   "label": "Gondelbahn Mörel - Ried Mörel (VS) - Mörel-Filet,Riederalp",
+   "min": 109,
+   "km": 138
+  },
+  "ch:107": {
+   "note": "",
+   "lat": 46.82256,
+   "lng": 8.03374,
+   "label": "Ort Sörenberg (LU) - Flühli",
+   "min": 141,
+   "km": 157
+  },
+  "ch:73": {
+   "note": "",
+   "lat": 46.821,
+   "lng": 8.4013,
+   "label": "Engelberg",
+   "min": 165,
+   "km": 227
+  }
+ }
+}
